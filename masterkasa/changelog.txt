@@ -1,0 +1,108 @@
+*** MasterKasa Changelog ***
+
+2026-11-20 - version 1.0.0
+* Fix - An excise stamp with Cyrillic letters is checked against the 64-character limit in characters, not bytes.
+* Fix - The webhook address check rejects the whole carrier-grade NAT range 100.64.0.0/10, not only 100.64.x.x.
+* Fix - A VAT payer's register whose first connection attempt failed was reconnected by the automatic retry with non-VAT tax groups; the retry now keeps the groups chosen at the first attempt.
+* Fix - Overview → “Decide when receipts are created” allowed automatic mode only in a hryvnia store; it is now also allowed with conversion at the NBU rate, as in Settings. Without either, the Automatically button is replaced by a hint.
+* Tweak - Prepared for the WordPress.org plugin directory: the plugin name is “MasterKasa” (slug and text domain masterkasa), the readme follows the directory rules (External services, FAQ, screenshots, privacy) and keeps only the latest release notes; the full history is this file.
+* Fix - When the site address is back to the connected one, the “site address has changed” pause is lifted as soon as a MasterKasa screen opens, not only by the next background task.
+* Fix - Owner emails (tax service results, token reminders) are retried: 6 attempts after 1, 5, 30, 120 and 720 minutes; a final failure is logged.
+* Fix - On MySQL 8.4.10 the payment methods table was not created (the column name “manual” is now quoted), so payment methods could not be saved. Schema version 5 creates the missing table on the next page load.
+* Fix - If a database table cannot be created, the schema version is not recorded: MasterKasa retries every 5 minutes and shows administrators which table is missing and the database error.
+* Fix - “Print test receipt” opened “Receipt not found”: the receipt card now opens test receipts too.
+* New - “Download UKTZED codes (CSV)” in Settings and above the product list: ID, type, SKU, name, parent and the code of every product and variation, in the WooCommerce export format, so different codes are filled in a spreadsheet and uploaded back with Products → Import (“Update existing products”). A leading zero dropped by the spreadsheet is restored on import.
+* Fix - “Print test receipt” is shown only when the test register is ready; while setup runs, Overview and the setup wizard say so and reload by themselves when it finishes (it answered “The test register is not ready yet”).
+* Fix - The customer's public receipt link was not created on Kasa (415 Unsupported Media Type): requests without a body are sent as JSON.
+* Tweak - Screens follow the wp-admin layout: fields and buttons are 40 px and share one top edge, buttons of one action row stay in one row, blocks and tables take the page width and never run past its right edge at 800–1280 px (the payment methods table and the receipt log filters did); styles moved to assets/admin.css. On a narrow screen (folded admin menu) the order list hides the “PRRO receipt” column so the WooCommerce list fits.
+* Tweak - The support address is partner@masterkit.ua; the readme links to the privacy policy. Code comments are in English.
+* Tweak - Help, signing key and bookkeeping token texts say exactly what the plugin does (receipts in another currency, key checks for up to two days, the token is deleted after it is shown); the help search field has a label for screen readers.
+
+2026-11-19 - version 0.9.0
+* New - Orders in another currency (Settings → Receipt options, off by default): the receipt is issued in hryvnias at the official NBU rate for the settlement date — the day the receipt is issued, Kyiv time. The rate is requested from bank.gov.ua once per currency and day and stored in the nbu_rates table; prices are converted per unit and the total is built from the converted lines, including tax added on top and fees. Automatic mode is available for such a store.
+* New - A refund of an order in another currency is converted at the rate of its sale receipt; a refund of the whole order equals the sale receipt in hryvnias.
+* New - No NBU rate (service down, a future date, an unknown currency): no receipt is created (“No NBU rate”), the order task is retried after 5, 15 and then every 60 minutes for up to two days. The receipt card shows the order amount in its currency and the rate; the history shows the conversion.
+* Fix - The order task postponed by itself (no access to Kasa, no NBU rate) found itself “scheduled” and never ran again.
+* Fix - The Kyiv time zone works with PHP builds whose time zone database predates “Europe/Kyiv”.
+
+2026-11-19 - version 0.8.0
+<!-- billing:start -->
+* New - Balance tab (Billing module, src/Billing/): the prepaid MasterKit Kasa balance, the price of the next receipt, receipts and charges of the period and its end, the price scale with “You are here”, a forecast by the charges of the last 30 days, payments and charges (the plugin keeps its own cursor of the Kasa journal), previous periods. The tab reads saved data; Kasa is asked a minute after fiscal receipts, by billing.* notifications, every 15 minutes and with “Refresh”.
+* New - Invoices: “Create invoice” with the payee details, “Copy payment details” and the NBU QR code through the plugin REST (shown as an image). Kasa does not deduplicate invoice requests, so the plugin does: a lock during the request, the same amount within two minutes returns the same invoice, and after a network error the invoice is searched for before a retry.
+* New - Low balance threshold (saved in Kasa) and a notice on the Overview tab; the “Receipts are paused” notice links to the Balance tab; the offer restriction notice explains that top-ups and new registers are unavailable.
+* New - Overview with the module: receipts and charges of the Kasa period, the balance, the end of the period and the current price; setup step “Top up the Kasa balance”; help section about the balance.
+* New - The webhook also subscribes to billing.balance_low, billing.insufficient_funds and billing.payment_recorded; a recorded payment sends the receipts waiting for a top-up at once with the same receipt ID.
+<!-- billing:end -->
+* Fix - A Kasa notification processed by Action Scheduler called itself endlessly (the job and the event for listeners shared the hook name `masterkasa_webhook_event`); listeners now use `masterkasa_webhook_received`.
+<!-- billing:start -->
+* Dev - The module is separate: `bin/build-zip.sh --without-billing` builds an archive without src/Billing/ and fails if any string of the module is left. The core calls modules only through masterkasa_* filters and actions.
+<!-- billing:end -->
+
+2026-11-19 - version 0.7.0
+* New - Receipts tab: the receipt log with tabs and counters (all, fiscalized, in progress, need attention, skipped, returns), search by order number or customer, period in the site time zone (today by default), 10/25/50/100 rows per page, sorting by date. Row actions: retry, open the receipt, return receipt (with confirmation). Rows in progress refresh every 5 seconds through the plugin REST.
+* New - Receipt card: the receipt tape, QR code from Kasa (loaded after the page, cached for a day; falls back to the tax service check link), public link for the customer with copy, status and details, what to fix per line and payment, excise stamps, sale and its returns, line item details, history with every event translated. A receipt in progress refreshes by itself.
+* New - Overview: one notice by priority (site address, lost access, setup, DepositSign signing error, expired key, waiting for a top-up, tax service offline, receipts that need attention, expiring keys, key confirmation, offer); active register; totals for the period and the last 30 days; Quick start (5 steps, hide and show); latest receipts; celebration of the first fiscal receipt. Steps can be extended with the `masterkasa_setup_steps` filters.
+* New - Setup wizard (opens by itself while setup is incomplete, “Skip for now”, “Finish later”); the test receipt opens its card.
+* New - Help tab: sections for WooCommerce and the Kasa page, search, new entries on connecting again, the site address, disconnecting, WP-Cron and MASTERKASA_KEY.
+* New - Email delivery status: Kasa queues the letter with the receipt; a background task polls the deliveries every 2 minutes for 24 hours.
+* New - Customer links (Settings → Receipt options, off by default): the fiscal receipt and the tax service check in WooCommerce “Processing order” / “Completed order” emails and on the order page in My account. Test receipts are not shown.
+* New - Personal data exporter and eraser; WooCommerce order anonymization removes the customer name and email from receipts, the fiscal receipts stay (Tax Code of Ukraine, art. 44).
+* Fix - Excise stamps accept spaces, commas and semicolons as separators.
+
+2026-11-19 - version 0.6.0
+* New - Signing keys tab. The DepositSign token is entered only on the Kasa page (connect_credential / rotate_credential): the site has no token or password fields. The first key confirms the owner and accepts the public offer with the same signature. The key name is chosen before the call (main, otherwise key-N-…), because Kasa keeps deleted names.
+* New - Key check: company details from the tax cabinet (cabinet/sync), the tax service registry (dps-status/check), automatic re-check every 15 minutes for 3 hours, then hourly up to 48 hours; J1391105 / F1391105 notice signed by Kasa with this key; a duplicate certificate is offered to be removed.
+* New - Freeze, unfreeze, disconnect signing (open shifts are closed first), replace token on the Kasa page; a DepositSign signing error marks the key and shows a notice.
+* New - Registers tab: the active register with its shift (open, close with the Z-report), X-report, shift journal with sales and refunds, daily totals for 30 days, test register.
+* New - Manage registers: registers from the tax cabinet before the ones created in MasterKasa, connect a register (VAT payer or not), change the signer, close a register (1-ПРРО) or a place of business (20-ОПП), trade points and filings.
+* New - “New fiscal register” wizard: J1391105 notice, 20-ОПП with KATOTTG suggestions (Kasa dictionary through the plugin REST), 1-ПРРО, 5-ПРРО. Fields are checked before the confirmation window; the tax cabinet is synced before the wizard opens. Kasa signs the applications with the saved key.
+* New - A fiscal register gets its own key confirmed on the Kasa page; a register without it cannot become active. Receipts on a fiscal register go with its key.
+* New - Settings: change the register's tax groups (presets as in Vchasno.Kasa, only between shifts, one command per set); read-only access for MasterKit · Облік ФОП (token shown once, never stored; regenerate, revoke, reminder 30 days before expiry).
+* New - Background tasks: tax service receipts (every minute while filings are in flight), register reconnect after 5-ПРРО, register state and key check every 5 minutes, bookkeeping token reminder daily. Emails about filing results go to the owner email from Kasa or the site administrator.
+* Dev - DB version 4: certificate fingerprint of signing keys.
+
+2026-11-18 - version 0.5.0
+* New - Receipt pipeline for WooCommerce orders in Action Scheduler: the receipt ID (UUID v5) and the body are saved before the call to Kasa, so repeated attempts never issue a second receipt.
+* New - Settings: “When to create receipts” (manually or automatically), trigger (paid, completed, either), “Email the receipt to the customer”. Automatic mode needs a store in hryvnias.
+* New - A receipt is created only for money received, per the “Money received” rule of the payment method: cash on delivery on “Completed”, other methods on payment.
+* New - Receipt lines: items, shipping, positive fees as service lines; coupons and negative fees as discounts; tax groups from WooCommerce tax rates, prices with or without tax.
+* New - Return receipts for refunds with item quantities or of the whole remaining sum; a partial refund by amount only is marked “Needs review”, a deleted refund is skipped.
+* New - “PRRO receipt” box on the order screen (status, number, tax service and customer links, receipt tape, what to fix, Try again, excise stamps), column, bulk action (up to 100 orders) and “Without receipt” filter in the order list; order note and order meta `_masterkasa_receipts` for issued receipts.
+* New - Kasa answers handled: retries with backoff for 24 hours, polling of accepted commands, reconciliation, waiting for a balance top-up (hourly, up to 30 days, notice on all admin pages), a register shift closing — failed with an explanation.
+* New - Banners: waiting for a top-up, no payment method creates a receipt in automatic mode, store currency is not hryvnia.
+* New - Privacy policy text about the data sent to Kasa.
+* Fix - The test receipt goes through the same pipeline as order receipts.
+* Dev - DB version 3: `locked_until` column of receipts.
+
+2026-11-18 - version 0.4.0
+* New - Settings tab with all payment methods installed in WooCommerce: “Create a receipt”, payment kind on the receipt, name for named cashless payments, card channel, “Money received” (on payment or on completion). New methods appear switched off; cash on delivery is suggested as “ПЛАТІЖ NOVAPAY”, received on completion.
+* New - Banner about new payment methods on the Overview and Settings tabs.
+* New - Tax groups: WooCommerce tax rates matched to the groups of the active register, with a warning when a letter is missing.
+* New - Receipt options: shipping line name; which product details are printed (SKU, product code, barcode, UKTZED).
+* New - Change log of payment methods and tax mapping, with the user who changed them.
+* New - «Receipt (MasterKasa)» product data tab and variation fields: UKTZED code (4, 6, 8 or 10 digits, checked on save), excisable goods kind, name on the receipt; variations inherit empty fields from the product.
+* New - UKTZED code and excisable goods kind in quick and bulk edit; three CSV export and import columns.
+* Dev - Unsaved settings warn before leaving the page.
+
+2026-11-18 - version 0.3.0
+* New - The MasterKasa screen has tabs: Overview, Connection, Help.
+* New - Connection tab: state, owner email, owner confirmation, accepted offer version, access key expiry, Kasa notifications, connection history.
+* New - Disconnect from Kasa with confirmation on the Kasa page (code from a letter or DepositSign signature).
+* New - Site address binding: “This is the same site” confirms the new address in Kasa; “This is a copy of the site” removes the keys from the copy only.
+* New - Update the access key (new key issued, old one revoked); register keys that need a signature are confirmed on the Kasa page.
+* New - Accept a new version of the public offer from the plugin; the offer status is read once a day.
+* New - Kasa webhook (signed, deduplicated) on sites with public https; polling otherwise.
+* New - Site Health checks: connection to Kasa, background tasks, MASTERKASA_KEY, webhook, site address, key expiry.
+* Fix - Setup after connecting runs in Action Scheduler with retries (1, 2, 5, 15, 30, 60 min) instead of the browser request.
+* Fix - When Kasa rejects the site key, the plugin stops all requests to Kasa instead of retrying (protects the hosting IP from being blocked).
+* Fix - Returning from the offer page no longer fails with “no connection code”; the connection code exchange is retried once after a network error.
+* Dev - Kasa calls are logged without bodies and keys; error texts are translated; uninstall removes plugin transients, locks and background tasks.
+
+2026-11-11 - version 0.2.0
+* New - Connect the site to MasterKit Kasa with the “Connect to Kasa” button (Kasa page, email code, public offer).
+* New - Test register is created automatically after connecting.
+* New - Print a test receipt (1.00 UAH, not fiscal) and see its text on the MasterKasa screen.
+* Dev - Kasa access keys are stored encrypted (libsodium); the “Hello world” screen is replaced.
+
+2026-11-11 - version 0.1.0
+* New - Plugin foundation: database tables, WooCommerce → MasterKasa screen.

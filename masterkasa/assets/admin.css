@@ -1,0 +1,502 @@
+/*
+ * MasterKasa: screen layout on top of the wp-admin core styles (forms.css, buttons.css, list-tables.css):
+ * a field and a button are 40 px each, with a common top edge in one row; blocks are no wider than the page area.
+ * Colors and element sizes are stock; only the layout is here. Checked by tests/e2e/layout.js.
+ */
+
+/* Blocks and tables take the full width of the page area; nothing goes past its right edge. */
+.masterkasa .widefat,
+.masterkasa .form-table {
+	width: 100%;
+	max-width: 100%;
+}
+
+.masterkasa pre {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.masterkasa-box {
+	margin: 12px 0;
+	padding: 8px 16px;
+	border: 1px solid #dcdcde;
+	background: #fff;
+	box-sizing: border-box;
+	max-width: 100%;
+}
+
+.masterkasa-box-warning {
+	border-color: #dba617;
+}
+
+.masterkasa-box > h2:first-child,
+.masterkasa-box > h3:first-child {
+	margin-top: 8px;
+}
+
+/* Row of buttons: one line with an 8 px gap, wraps when there is no room. Forms inside the row do not break the line. */
+.masterkasa-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 8px;
+	margin: 12px 0;
+}
+
+.masterkasa-actions > form,
+.masterkasa-actions > p {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+}
+
+.masterkasa-actions .button {
+	margin: 0;
+}
+
+.masterkasa-actions-center {
+	align-items: center;
+}
+
+.masterkasa-actions-split {
+	justify-content: space-between;
+}
+
+/* Button form (Page::button): in line with the neighbouring buttons. */
+.masterkasa-inline-form {
+	display: inline-block;
+	margin: 0 8px 8px 0;
+	vertical-align: top;
+}
+
+.masterkasa-actions .masterkasa-inline-form {
+	margin: 0;
+}
+
+.masterkasa-guide-step {
+	margin-bottom: 8px;
+}
+
+.masterkasa-guide-step.is-done {
+	opacity: 0.7;
+}
+
+/* Form field: label on top, field, description below (like the core .form-field); width as .regular-text. */
+.masterkasa-field {
+	margin: 0 0 16px;
+}
+
+.masterkasa-field > label,
+.masterkasa-field .masterkasa-field-label {
+	display: block;
+	margin-bottom: 4px;
+}
+
+.masterkasa-field input[type="text"],
+.masterkasa-field input[type="email"],
+.masterkasa-field input[type="search"],
+.masterkasa-field input[type="url"],
+.masterkasa-field input[type="tel"],
+.masterkasa-field input[type="number"],
+.masterkasa-field input[type="password"],
+.masterkasa-field select,
+.masterkasa-field textarea {
+	width: 25rem;
+	max-width: 100%;
+	box-sizing: border-box;
+}
+
+.masterkasa-field .description,
+.masterkasa-field .masterkasa-field-error {
+	display: block;
+	margin: 4px 0 0;
+}
+
+/* Two short fields in a row (Building / Apartment): together as wide as one field. */
+.masterkasa-field-pair {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	width: 25rem;
+	max-width: 100%;
+}
+
+.masterkasa-field-pair > .masterkasa-field {
+	flex: 1 1 10rem;
+	min-width: 0;
+}
+
+.masterkasa-field-pair .masterkasa-field input {
+	width: 100%;
+}
+
+/* Field with a button in one row: the same height (40 px), common top edge. */
+.masterkasa-inline {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 8px;
+}
+
+.masterkasa-inline > input,
+.masterkasa-inline > select,
+.masterkasa-inline > .button {
+	margin: 0;
+}
+
+.masterkasa-field-error {
+	color: #b32d2e;
+}
+
+/* Journal filters: labels above the fields, fields and buttons of 40 px, bottoms on one line, wrapping instead of going past the right edge. */
+.masterkasa-filters {
+	clear: both; /* Below the "All | Issued | …" links (float in the core). */
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 8px 12px;
+	margin: 8px 0 12px;
+}
+
+.masterkasa-filters label {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.masterkasa-filters label[hidden] {
+	display: none;
+}
+
+.masterkasa-filters input[type="search"] {
+	width: 16rem;
+	max-width: 100%;
+}
+
+.masterkasa-filters .button {
+	margin: 0;
+}
+
+/* Tables with fields (payment methods): cells aligned to the top, first line text centered on the 40 px field. */
+.masterkasa-methods td {
+	vertical-align: top;
+}
+
+.masterkasa-methods select,
+.masterkasa-methods input[type="text"] {
+	width: 100%;
+	min-width: 8rem;
+	max-width: 16rem;
+	box-sizing: border-box;
+}
+
+.masterkasa-line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 8px;
+	min-height: 40px;
+}
+
+/* Checkbox with a label: the label wraps next to the checkbox, not under it. */
+.masterkasa-line-check {
+	flex-wrap: nowrap;
+}
+
+.masterkasa-line-check input[type="checkbox"] {
+	flex: none;
+	margin: 0 4px 0 0;
+}
+
+.masterkasa-methods .description {
+	display: block;
+	margin-top: 4px;
+}
+
+/* Own tables without fields: cell content is centered vertically, as in WooCommerce lists.
+ * WP_List_Table lists (receipt journal) stay as in the core: aligned to the top. */
+.masterkasa .widefat:not(.masterkasa-methods):not(.wp-list-table) td {
+	vertical-align: middle;
+	overflow-wrap: anywhere;
+}
+
+.masterkasa .widefat td .button {
+	margin: 2px 8px 2px 0;
+}
+
+.masterkasa .widefat td form {
+	display: inline;
+}
+
+.masterkasa-col-date {
+	width: 12rem;
+}
+
+/* Overview figures: tiles of equal width in a row, wrapping on a narrow screen. */
+.masterkasa-kpis {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+	gap: 16px;
+	margin: 12px 0;
+}
+
+.masterkasa-kpis .masterkasa-box {
+	margin: 0;
+}
+
+.masterkasa-kpi-value {
+	margin: 4px 0;
+	font-size: 24px;
+	line-height: 1.3;
+}
+
+.masterkasa-kpis .description {
+	margin: 0;
+}
+
+.masterkasa-h-note {
+	font-weight: 400;
+}
+
+/* Receipt card: the tape and the details side by side, one under the other on a narrow screen. */
+.masterkasa-receipt-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+	gap: 24px;
+	align-items: start;
+}
+
+@media screen and (max-width: 960px) {
+	.masterkasa-receipt-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.masterkasa ul.masterkasa-list {
+	list-style: disc;
+	margin-left: 20px;
+}
+
+/* Status badges. */
+.masterkasa .masterkasa-chip,
+.masterkasa .masterkasa-badge,
+.masterkasa-badge-new {
+	display: inline-block;
+	padding: 2px 8px;
+	margin: 0 4px 2px 0;
+	border-radius: 2px;
+	background: #f0f0f1;
+	font-size: 12px;
+	line-height: 18px;
+	vertical-align: middle;
+}
+
+.masterkasa-badge-new {
+	background: #dbe9fb;
+}
+
+.masterkasa .masterkasa-chip[data-status="READY"],
+.masterkasa .masterkasa-chip[data-status="ACTIVE"],
+.masterkasa .masterkasa-chip[data-status="registered"],
+.masterkasa .masterkasa-chip[data-registry="registered"],
+.masterkasa .masterkasa-chip[data-shift="open"],
+.masterkasa .masterkasa-badge-success {
+	background: #edfaef;
+	color: #00450c;
+}
+
+.masterkasa .masterkasa-chip[data-status="BLOCKED"],
+.masterkasa .masterkasa-chip[data-status="ERROR"],
+.masterkasa .masterkasa-chip[data-status="rejected"],
+.masterkasa .masterkasa-chip[data-registry="not_registered"],
+.masterkasa .masterkasa-badge-critical {
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+.masterkasa .masterkasa-chip[data-status="FROZEN"],
+.masterkasa .masterkasa-chip[data-status="CLOSING"],
+.masterkasa .masterkasa-badge-warning {
+	background: #fcf9e8;
+	color: #614200;
+}
+
+.masterkasa .masterkasa-chip[data-status="submitted"],
+.masterkasa .masterkasa-chip[data-status="confirmed"] {
+	background: #f0f6fc;
+	color: #043959;
+}
+
+.masterkasa-error-text {
+	color: #b32d2e;
+}
+
+/* The Connect button of a register opens the form below the button. */
+.masterkasa details.masterkasa-connect {
+	display: inline-block;
+	margin: 2px 8px 2px 0;
+	vertical-align: middle;
+}
+
+.masterkasa details.masterkasa-connect[open] {
+	display: block;
+}
+
+/* PRRO receipt column in the order list: on a narrow screen (folded menu) the WooCommerce list takes the full width,
+ * an extra column would push it to the right; the receipt status stays in the order and in the journal. */
+@media screen and (max-width: 960px) {
+	.wp-list-table .column-masterkasa_receipt {
+		display: none;
+	}
+}
+
+/* Narrow screen (less than 782 px, as in the core lists): a table with fields scrolls inside itself, not the page. */
+@media screen and (max-width: 782px) {
+	.masterkasa-scroll {
+		overflow-x: auto;
+	}
+
+	.masterkasa-field input[type="text"],
+	.masterkasa-field select {
+		width: 100%;
+	}
+}
+
+/* KATOTTG suggestions under the settlement field: as wide as the field. */
+.masterkasa-katottg-list {
+	width: 25rem;
+	max-width: 100%;
+	margin: -8px 0 8px;
+}
+
+/* Checkbox lists and field groups: as in the core fieldset, one per line. */
+.masterkasa-check {
+	display: block;
+	margin: 4px 0;
+}
+
+.masterkasa-fieldset {
+	margin: 12px 0;
+}
+
+/* Row label in "name — value" tables (Connection, receipt card). */
+.masterkasa-col-label {
+	width: 14rem;
+}
+
+/* Help: three quick start cards in a row, questions are expandable blocks of full width. */
+.masterkasa-help-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+	gap: 12px;
+}
+
+.masterkasa-help-cards .masterkasa-help-card {
+	display: block;
+	margin: 0;
+	text-decoration: none;
+}
+
+.masterkasa-help-item {
+	margin: 0 0 8px;
+}
+
+.masterkasa-help-search {
+	margin: 12px 0;
+}
+
+.masterkasa-help-search input[type="search"] {
+	max-width: 100%;
+}
+
+/* "The tax office does not accept the key": a section with a bar on the left, the open one is highlighted. */
+.masterkasa-kep-section {
+	margin: 8px 0;
+	padding: 8px 12px;
+	border-left: 4px solid #dcdcde;
+}
+
+.masterkasa-kep-section.is-open {
+	border-left-color: #dba617;
+	background: #fcf9e8;
+}
+
+.masterkasa-kep-section h3 {
+	margin: 4px 0;
+}
+
+/* Order meta box: receipts are separated by a line, the tape is in a small monospace font with wrapping. */
+.masterkasa-receipt-row {
+	padding: 8px 0;
+	border-top: 1px solid #dcdcde;
+}
+
+.masterkasa-tape-text {
+	font-size: 11px;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+/* Balance: amount field with a button; an invoice has its text and QR side by side (one under the other on a narrow screen). */
+.masterkasa-amount {
+	width: 8rem;
+}
+
+.masterkasa-tier-here {
+	font-weight: 600;
+}
+
+.masterkasa-invoice {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+}
+
+.masterkasa-invoice-main {
+	flex: 3 1 26rem;
+	min-width: 0;
+}
+
+.masterkasa-invoice-main h4 {
+	margin-top: 8px;
+}
+
+.masterkasa-invoice-text {
+	padding: 8px;
+	background: #f6f7f7;
+	font-size: 12px;
+}
+
+.masterkasa-invoice-qr-box {
+	flex: 1 1 12rem;
+	text-align: center;
+}
+
+/* Register table: the Connect button opens a form inside the cell and the row grows down, so cells are aligned to the top,
+ * and the first line text is lowered to the middle of the 40 px button (8 px of cell padding + 10 px). */
+.masterkasa .masterkasa-table-actions td {
+	vertical-align: top;
+}
+
+.masterkasa .masterkasa-table-actions td:not(.masterkasa-td-actions) {
+	padding-top: 18px;
+}
+
+.masterkasa-td-actions .masterkasa-actions {
+	margin: 0;
+}
+
+.masterkasa-td-actions details.masterkasa-connect {
+	margin: 0;
+}
+
+.masterkasa-td-actions .masterkasa-field select {
+	width: 100%;
+	min-width: 12rem;
+}
+
+/* Link buttons inside a help answer: the same 8 px step as in button rows. */
+.masterkasa-help-item > .button {
+	margin: 0 8px 8px 0;
+}

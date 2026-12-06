@@ -1,0 +1,4575 @@
+# Copyright (C) 2026 Trademinister
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: MasterKasa 1.0.0\n"
+"Report-Msgid-Bugs-To: https://kasa.masterkit.ua\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-06T00:05:24+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.7.1\n"
+"X-Domain: masterkasa\n"
+
+#. Plugin Name of the plugin
+#: src/Admin/Banners.php:368
+#: src/Admin/Page.php:86
+#: src/Admin/Page.php:87
+#: src/Admin/Page.php:216
+#: src/Health.php:61
+#: src/Health.php:119
+#: src/Health.php:288
+msgid "MasterKasa"
+msgstr ""
+
+#. Plugin URI of the plugin
+msgid "https://github.com/trademinister/masterkit-woocommerce-plugin"
+msgstr ""
+
+#. Description of the plugin
+msgid "Ukrainian fiscal receipts (PRRO) for WooCommerce orders and refunds through the MasterKit Kasa service."
+msgstr ""
+
+#. Author of the plugin
+msgid "Trademinister"
+msgstr ""
+
+#. Author URI of the plugin
+msgid "https://kasa.masterkit.ua"
+msgstr ""
+
+#: src/Admin/Actions.php:78
+#: src/Admin/Orders.php:438
+#: src/Product/Fields.php:116
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: src/Admin/Actions.php:155
+msgid "Done."
+msgstr ""
+
+#: src/Admin/Actions.php:203
+msgid "Kasa did not confirm accepting the offer. Try again."
+msgstr ""
+
+#: src/Admin/Actions.php:226
+msgid "The new version of the public offer is accepted."
+msgstr ""
+
+#: src/Admin/Actions.php:256
+msgid "The site is connected to Kasa. Setup of the test register continues in the background; this takes up to a minute."
+msgstr ""
+
+#: src/Admin/Actions.php:257
+msgid "The site is connected to Kasa again. New register keys are being issued in the background; this takes up to a minute."
+msgstr ""
+
+#: src/Admin/Actions.php:276
+msgid "Setup is restarted in the background. Refresh the page in a minute."
+msgstr ""
+
+#: src/Admin/Actions.php:298
+msgid "Connection details are updated from Kasa."
+msgstr ""
+
+#: src/Admin/Actions.php:423
+msgid "The test register is not ready yet."
+msgstr ""
+
+#: src/Admin/Actions.php:428
+msgid "The test receipt is issued."
+msgstr ""
+
+#: src/Admin/Actions.php:430
+msgid "Kasa accepted the receipt and is processing it. Check the status in a few seconds."
+msgstr ""
+
+#: src/Admin/Actions.php:432
+msgid "The test receipt was not issued: Kasa is not reachable from this site. Check that the server can make outgoing HTTPS requests and try again."
+msgstr ""
+
+#. translators: %s: error text from Kasa.
+#: src/Admin/Actions.php:435
+msgid "The test receipt was not issued: %s"
+msgstr ""
+
+#: src/Admin/Actions.php:464
+msgid "Settings saved."
+msgstr ""
+
+#: src/Admin/Banners.php:266
+msgid "The site address has changed since it was connected to Kasa, so MasterKasa has stopped issuing receipts. If this is the same shop on a new address, confirm the new address. If this is a copy of the site (staging, backup), remove the Kasa keys from this copy."
+msgstr ""
+
+#: src/Admin/Banners.php:270
+msgid "Kasa no longer accepts the access key of this site: the site was disconnected in Kasa or connected again from another place. MasterKasa has stopped sending requests to Kasa. Connect to Kasa again."
+msgstr ""
+
+#. translators: %s: error text.
+#: src/Admin/Banners.php:275
+msgid "We could not finish setting up Kasa: %s"
+msgstr ""
+
+#: src/Admin/Banners.php:278
+#: src/Admin/Tabs/Overview.php:140
+#: src/Admin/Tabs/Overview.php:360
+msgid "Setting up your register in MasterKit Kasa…"
+msgstr ""
+
+#. translators: 1: number of receipts, 2: balance, 3: required sum.
+#: src/Admin/Banners.php:285
+msgid "Receipts are paused: %1$d waiting. The Kasa balance has %2$s UAH, %3$s UAH is needed. After a top-up they go out automatically within an hour."
+msgstr ""
+
+#. translators: %d: number of receipts.
+#: src/Admin/Banners.php:287
+msgid "Receipts are paused: %d waiting for a top-up of the Kasa balance. After a top-up they go out automatically within an hour."
+msgstr ""
+
+#: src/Admin/Banners.php:291
+msgid "No payment method creates a receipt, so in automatic mode every order is skipped. Switch on “Create a receipt” for the methods you actually get paid through."
+msgstr ""
+
+#. translators: %s: currency code.
+#: src/Admin/Banners.php:296
+msgid "Your store currency is %s. Fiscal receipts are issued in hryvnias only, so automatic mode is off."
+msgstr ""
+
+#. translators: %s: currency code.
+#: src/Admin/Banners.php:296
+msgid "To issue them at the NBU rate, turn on “Orders in another currency” in Settings."
+msgstr ""
+
+#. translators: %s: key name.
+#: src/Admin/Banners.php:301
+msgid "Signing key «%s» has expired — fiscal receipts are paused."
+msgstr ""
+
+#: src/Admin/Banners.php:305
+msgid "The tax service is not answering. Receipts are queued and will go out automatically."
+msgstr ""
+
+#. translators: %d: number of receipts.
+#: src/Admin/Banners.php:310
+msgid "%d receipt needs your attention."
+msgid_plural "%d receipts need your attention."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: key name, 2: days.
+#: src/Admin/Banners.php:315
+msgid "Signing key «%1$s» expires in %2$d days — rotate it before the tape stops."
+msgstr ""
+
+#: src/Admin/Banners.php:319
+#: src/Admin/Tabs/Keys.php:45
+msgid "The DepositSign token no longer works. Replace it on the Kasa page."
+msgstr ""
+
+#: src/Admin/Banners.php:323
+msgid "A register key must be confirmed on the Kasa page: receipts on that register wait until then."
+msgstr ""
+
+#: src/Admin/Banners.php:327
+msgid "Top-ups and new registers are unavailable until you accept the new version of the public offer. Receipts keep working."
+msgstr ""
+
+#: src/Admin/Banners.php:330
+msgid "Kasa has published a new version of the public offer. Accept it to keep creating registers."
+msgstr ""
+
+#. translators: %d: days until the access key expires.
+#: src/Admin/Banners.php:336
+msgid "The Kasa access key of this site expires in %d days. Update it on the Connection tab."
+msgstr ""
+
+#: src/Admin/Banners.php:373
+#: src/Admin/Banners.php:416
+#: src/Health.php:134
+msgid "Open MasterKasa connection"
+msgstr ""
+
+#: src/Admin/Banners.php:379
+msgid "This is the same site"
+msgstr ""
+
+#: src/Admin/Banners.php:380
+msgid "This is a copy of the site"
+msgstr ""
+
+#: src/Admin/Banners.php:380
+msgid "Remove the Kasa keys from this copy? The original site keeps working; Kasa is not contacted."
+msgstr ""
+
+#: src/Admin/Banners.php:381
+msgid "Kasa confirms the new address through its page and returns you to the old address. If the old address no longer opens, click “Connect again” on the Connection tab and choose the same organization: its keys will be issued for the new address."
+msgstr ""
+
+#: src/Admin/Banners.php:384
+#: src/Admin/Tabs/Connection.php:186
+msgid "Connect again"
+msgstr ""
+
+#: src/Admin/Banners.php:389
+#: src/Admin/Banners.php:420
+msgid "Accept the new offer version"
+msgstr ""
+
+#: src/Admin/Banners.php:391
+#: src/Admin/Orders.php:392
+#: src/Admin/Tabs/Overview.php:361
+msgid "Try again"
+msgstr ""
+
+#: src/Admin/Banners.php:395
+#: src/Admin/Tabs/Help.php:216
+#: src/Admin/Tabs/Settings.php:123
+msgid "Open settings"
+msgstr ""
+
+#: src/Admin/Banners.php:406
+#: src/Admin/Tabs/Help.php:216
+#: src/Admin/Tabs/Help.php:222
+msgid "Open the receipt log"
+msgstr ""
+
+#: src/Admin/Banners.php:410
+#: src/Admin/Banners.php:413
+msgid "Open signing keys"
+msgstr ""
+
+#: src/Admin/Banners.php:421
+#: src/Admin/Tabs/Help.php:328
+#: src/Admin/Tabs/Overview.php:58
+#: src/Billing/Tab.php:141
+msgid "Public offer of MasterKasa"
+msgstr ""
+
+#: src/Admin/Banners.php:424
+#: src/Admin/Tabs/Connection.php:181
+msgid "Update the access key"
+msgstr ""
+
+#: src/Admin/Guide.php:119
+msgid "Connect to MasterKit Kasa"
+msgstr ""
+
+#: src/Admin/Guide.php:119
+msgid "Kasa opens its page: confirm your email with a code from a letter and accept the public offer. A free test register appears right after."
+msgstr ""
+
+#: src/Admin/Guide.php:121
+#: src/Admin/Tabs/Overview.php:135
+msgid "Print a test receipt"
+msgstr ""
+
+#: src/Admin/Guide.php:121
+msgid "The test register is already connected. Try it — it is free and not fiscal."
+msgstr ""
+
+#: src/Admin/Guide.php:123
+msgid "Connect your DepositSign key"
+msgstr ""
+
+#: src/Admin/Guide.php:123
+msgid "Your cloud key signs receipts. The token is entered on the Kasa page and stays only in Kasa; connecting it is your consent."
+msgstr ""
+
+#: src/Admin/Guide.php:125
+msgid "Choose a fiscal register"
+msgstr ""
+
+#: src/Admin/Guide.php:125
+msgid "Use one from your tax cabinet or create a new one right here."
+msgstr ""
+
+#: src/Admin/Guide.php:127
+msgid "Decide when receipts are created"
+msgstr ""
+
+#: src/Admin/Guide.php:127
+msgid "Manually with a button, or automatically on paid or completed orders."
+msgstr ""
+
+#: src/Admin/ListTable/Receipts.php:137
+#: src/Privacy.php:101
+msgid "Order"
+msgstr ""
+
+#: src/Admin/ListTable/Receipts.php:138
+#: src/Billing/Tab.php:316
+msgid "Date"
+msgstr ""
+
+#: src/Admin/ListTable/Receipts.php:139
+#: src/Admin/Tabs/ReceiptCard.php:167
+#: src/Privacy.php:121
+msgid "Total"
+msgstr ""
+
+#: src/Admin/ListTable/Receipts.php:140
+#: src/Admin/Tabs/ReceiptCard.php:172
+#: src/Admin/Tabs/Registers.php:440
+#: src/Admin/Tabs/Registers.php:540
+msgid "Register"
+msgstr ""
+
+#: src/Admin/ListTable/Receipts.php:141
+#: src/Admin/Tabs/Connection.php:122
+#: src/Admin/Tabs/Keys.php:70
+#: src/Admin/Tabs/Registers.php:402
+#: src/Admin/Tabs/Registers.php:440
+#: src/Billing/Tab.php:270
+#: src/Privacy.php:109
+msgid "Status"
+msgstr ""
+
+#: src/Admin/ListTable/Receipts.php:142
+#: src/Admin/Tabs/Connection.php:178
+#: src/Admin/Tabs/Keys.php:70
+#: src/Admin/Tabs/Registers.php:402
+#: src/Admin/Tabs/Registers.php:440
+msgid "Actions"
+msgstr ""
+
+#: src/Admin/ListTable/Receipts.php:187
+msgid "All"
+msgstr ""
+
+#: src/Admin/ListTable/Receipts.php:188
+#: src/Admin/Messages.php:153
+msgid "Fiscalized"
+msgstr ""
+
+#: src/Admin/ListTable/Receipts.php:189
+msgid "In progress"
+msgstr ""
+
+#: src/Admin/ListTable/Receipts.php:190
+msgid "Need attention"
+msgstr ""
+
+#: src/Admin/ListTable/Receipts.php:191
+#: src/Admin/Messages.php:156
+msgid "Skipped"
+msgstr ""
+
+#: src/Admin/ListTable/Receipts.php:192
+msgid "Returns"
+msgstr ""
+
+#: src/Admin/ListTable/Receipts.php:244
+#: src/Admin/Orders.php:351
+#: src/Admin/Tabs/Overview.php:207
+#: src/Admin/Tabs/Overview.php:208
+#: src/Admin/Tabs/Overview.php:275
+#: src/Admin/Tabs/ReceiptCard.php:167
+#: src/Admin/Tabs/ReceiptCard.php:229
+#: src/Admin/Tabs/Registers.php:276
+#: src/Billing/Module.php:140
+#: src/Billing/Tab.php:70
+#: src/Billing/Tab.php:180
+#: src/Billing/Tab.php:273
+#: src/Billing/Tab.php:344
+msgid "UAH"
+msgstr ""
+
+#: src/Admin/ListTable/Receipts.php:247
+#: src/Admin/Tabs/Overview.php:157
+#: src/Admin/Tabs/Registers.php:157
+msgid "Test"
+msgstr ""
+
+#: src/Admin/ListTable/Receipts.php:249
+#: src/Admin/Tabs/Overview.php:157
+msgid "Fiscal"
+msgstr ""
+
+#: src/Admin/ListTable/Receipts.php:303
+msgid "Retry"
+msgstr ""
+
+#: src/Admin/ListTable/Receipts.php:305
+#: src/Admin/Tabs/Overview.php:368
+msgid "Open receipt"
+msgstr ""
+
+#: src/Admin/ListTable/Receipts.php:318
+msgid "Issue a return receipt?"
+msgstr ""
+
+#: src/Admin/ListTable/Receipts.php:318
+msgid "The receipt covers the amount actually refunded to the customer in WooCommerce. A fiscal receipt cannot be cancelled."
+msgstr ""
+
+#: src/Admin/ListTable/Receipts.php:318
+#: src/Admin/Orders.php:143
+#: src/Admin/Orders.php:337
+#: src/Admin/Tabs/ReceiptCard.php:161
+#: src/Privacy.php:106
+msgid "Return receipt"
+msgstr ""
+
+#: src/Admin/ListTable/Receipts.php:342
+msgid "No receipts yet"
+msgstr ""
+
+#: src/Admin/ListTable/Receipts.php:342
+msgid "Paid orders appear here. Fiscalize them with one click or let automatic mode do it."
+msgstr ""
+
+#: src/Admin/ListTable/Receipts.php:345
+msgid "No receipts in this period"
+msgstr ""
+
+#: src/Admin/ListTable/Receipts.php:345
+msgid "Try another period or clear the search — the log keeps every receipt of the store."
+msgstr ""
+
+#: src/Admin/ListTable/Receipts.php:345
+msgid "Show all receipts"
+msgstr ""
+
+#: src/Admin/Messages.php:31
+msgid "Cancelled on the Kasa page."
+msgstr ""
+
+#: src/Admin/Messages.php:33
+msgid "The link has expired, was already used or was opened by another user. Start again."
+msgstr ""
+
+#: src/Admin/Messages.php:35
+msgid "Kasa did not return a connection code. Click “Connect to Kasa” again."
+msgstr ""
+
+#: src/Admin/Messages.php:37
+msgid "Kasa did not accept the connection code (it is valid for 10 minutes and only once). Click “Connect to Kasa” again."
+msgstr ""
+
+#: src/Admin/Messages.php:39
+msgid "Kasa returned an incomplete response. Try again in a minute."
+msgstr ""
+
+#: src/Admin/Messages.php:41
+msgid "Kasa is not reachable from this site. Check that the server can make outgoing HTTPS requests and try again."
+msgstr ""
+
+#: src/Admin/Messages.php:43
+#: src/Admin/Tabs/Keys.php:36
+#: src/Admin/Tabs/Registers.php:101
+msgid "The site is not connected to Kasa."
+msgstr ""
+
+#: src/Admin/Messages.php:45
+msgid "Plugin data is missing. Deactivate and activate the plugin."
+msgstr ""
+
+#: src/Admin/Messages.php:48
+msgid "The Kasa key of this site has lost its confirmation secret. Connect to Kasa again."
+msgstr ""
+
+#: src/Admin/Messages.php:51
+msgid "Kasa did not confirm the access key of this site. Try again in a minute."
+msgstr ""
+
+#: src/Admin/Messages.php:54
+msgid "Kasa is busy confirming the access key. Try again in a minute."
+msgstr ""
+
+#: src/Admin/Messages.php:56
+msgid "The test register was not found in Kasa after creation. Try again."
+msgstr ""
+
+#: src/Admin/Messages.php:58
+msgid "Kasa did not return a register key. Try again."
+msgstr ""
+
+#: src/Admin/Messages.php:60
+msgid "The Kasa address configured on this site answers with a redirect. Ask the site administrator to check the MASTERKASA_API_URL constant in wp-config.php."
+msgstr ""
+
+#: src/Admin/Messages.php:63
+msgid "Kasa no longer accepts the access key of this site: the site was disconnected or connected again from another place. Connect to Kasa again."
+msgstr ""
+
+#: src/Admin/Messages.php:65
+msgid "Kasa temporarily limited requests from this server. The plugin will try again later."
+msgstr ""
+
+#: src/Admin/Messages.php:67
+msgid "The site address has changed since it was connected to Kasa. Choose what happened in the notice at the top of the page."
+msgstr ""
+
+#: src/Admin/Messages.php:69
+msgid "Kasa asks to accept the new version of the public offer before creating registers. Click “Accept the new offer version”."
+msgstr ""
+
+#: src/Admin/Messages.php:71
+msgid "The action was not confirmed on the Kasa page. Start again."
+msgstr ""
+
+#: src/Admin/Messages.php:73
+msgid "This confirmation was already used. Start again."
+msgstr ""
+
+#: src/Admin/Messages.php:76
+msgid "The confirmation has expired (it is valid for 15 minutes). Start again."
+msgstr ""
+
+#: src/Admin/Messages.php:78
+msgid "The confirmed action does not match the request. Start again."
+msgstr ""
+
+#: src/Admin/Messages.php:80
+msgid "The confirmation was issued to another access key (the site was connected again). Start again."
+msgstr ""
+
+#: src/Admin/Messages.php:82
+msgid "Kasa requires confirming this action on its page. Start again."
+msgstr ""
+
+#: src/Admin/Messages.php:84
+msgid "Another confirmation of this action is not finished yet. Finish it on the Kasa page or start again."
+msgstr ""
+
+#: src/Admin/Messages.php:86
+msgid "This action is already running. Wait a minute and refresh the page."
+msgstr ""
+
+#: src/Admin/Messages.php:88
+msgid "This Kasa organization is not connected through a website. Contact MasterKit support."
+msgstr ""
+
+#: src/Admin/Messages.php:90
+msgid "Register not found."
+msgstr ""
+
+#: src/Admin/Messages.php:92
+msgid "The register key is not issued yet: confirm it on the Connection tab, or wait — setup issues it in the background."
+msgstr ""
+
+#: src/Admin/Messages.php:94
+msgid "The register shift was closing when the receipt arrived, and Kasa refused the receipt. Kasa keeps this refusal for the receipt, so a retry returns the same answer; contact MasterKit support."
+msgstr ""
+
+#: src/Admin/Messages.php:96
+msgid "Retry will not help yet: first replace the signing key token or password on the Kasa page."
+msgstr ""
+
+#: src/Admin/Messages.php:98
+msgid "Kasa does not allow retrying this receipt."
+msgstr ""
+
+#: src/Admin/Messages.php:100
+#: src/Admin/Messages.php:177
+msgid "Register not ready"
+msgstr ""
+
+#: src/Admin/Messages.php:102
+msgid "Kasa asks to accept the new version of the public offer before a fiscal register works. Click “Accept the new offer version” on the Overview tab."
+msgstr ""
+
+#: src/Admin/Messages.php:105
+#: src/Admin/Tabs/Registers.php:130
+msgid "Connect a DepositSign key first."
+msgstr ""
+
+#: src/Admin/Messages.php:107
+msgid "The DepositSign token is entered only on the Kasa page. Use the “Connect a DepositSign key” button."
+msgstr ""
+
+#: src/Admin/Messages.php:109
+msgid "A register of this key still has an open shift or an offline session. Wait a minute until the shift closes and try again."
+msgstr ""
+
+#: src/Admin/Messages.php:111
+msgid "The key was not found. Refresh the page."
+msgstr ""
+
+#: src/Admin/Messages.php:113
+msgid "This key is not a duplicate of another one."
+msgstr ""
+
+#: src/Admin/Messages.php:115
+msgid "Signing is disconnected: connect a DepositSign key so that the register issues receipts again."
+msgstr ""
+
+#. translators: %s: support email.
+#: src/Admin/Messages.php:118
+msgid "This register is already connected in another MasterKit Kasa account — for example, in another store or app. Disconnect it there and try again, or write to us at %s and we'll move it."
+msgstr ""
+
+#: src/Admin/Messages.php:120
+msgid "This register is already connected with another key. To sign with a different one, use «Change signer» in the register row."
+msgstr ""
+
+#: src/Admin/Messages.php:122
+msgid "The shift is open or documents are still in progress — close the shift and try again."
+msgstr ""
+
+#: src/Admin/Messages.php:124
+#: src/Admin/RegisterActions.php:658
+msgid "The group set is empty — keep or add at least one group."
+msgstr ""
+
+#: src/Admin/Messages.php:126
+msgid "The test register cannot be closed."
+msgstr ""
+
+#: src/Admin/Messages.php:128
+msgid "The trade point of this register is unknown: update the data from the tax cabinet."
+msgstr ""
+
+#: src/Admin/Messages.php:130
+msgid "The token is already being generated — wait a moment."
+msgstr ""
+
+#: src/Admin/Messages.php:132
+msgid "The store is not connected to MasterKit Kasa yet."
+msgstr ""
+
+#: src/Admin/Messages.php:134
+msgid "Kasa accepts confirmations only from the signer who connected the first key (for a company — the director). An electronic seal cannot confirm this action: sign with the personal key of that signer."
+msgstr ""
+
+#: src/Admin/Messages.php:136
+msgid "Kasa could not sign the application with the saved key. If the key is the company seal and the first key was the director's, Kasa accepts only the director's signature: choose the director's key in “Sign with key”."
+msgstr ""
+
+#: src/Admin/Messages.php:138
+msgid "Kasa allows at most three valid access keys. Wait until the old key is revoked and try again."
+msgstr ""
+
+#: src/Admin/Messages.php:151
+msgid "In queue"
+msgstr ""
+
+#: src/Admin/Messages.php:152
+msgid "Signing"
+msgstr ""
+
+#: src/Admin/Messages.php:154
+msgid "Failed"
+msgstr ""
+
+#: src/Admin/Messages.php:155
+msgid "Checking"
+msgstr ""
+
+#: src/Admin/Messages.php:157
+msgid "Waiting for shift"
+msgstr ""
+
+#: src/Admin/Messages.php:158
+#: src/Admin/Tabs/ReceiptCard.php:77
+msgid "Needs review"
+msgstr ""
+
+#: src/Admin/Messages.php:159
+msgid "Waiting for a top-up"
+msgstr ""
+
+#: src/Admin/Messages.php:160
+msgid "No receipt"
+msgstr ""
+
+#: src/Admin/Messages.php:173
+msgid "Receipts are off for this payment method"
+msgstr ""
+
+#: src/Admin/Messages.php:174
+msgid "Not in hryvnias"
+msgstr ""
+
+#: src/Admin/Messages.php:175
+msgid "No NBU rate"
+msgstr ""
+
+#: src/Admin/Messages.php:176
+msgid "No active register"
+msgstr ""
+
+#: src/Admin/Messages.php:178
+msgid "The new public offer of Kasa is not accepted"
+msgstr ""
+
+#: src/Admin/Messages.php:179
+msgid "The site address has changed since connecting to Kasa"
+msgstr ""
+
+#: src/Admin/Messages.php:180
+msgid "The register's tax groups are unknown — check them in Settings"
+msgstr ""
+
+#: src/Admin/Messages.php:181
+msgid "The tax group letter is not among the register's groups — check tax groups in Settings"
+msgstr ""
+
+#: src/Admin/Messages.php:182
+msgid "Order cancelled"
+msgstr ""
+
+#: src/Admin/Messages.php:183
+msgid "Not paid yet"
+msgstr ""
+
+#: src/Admin/Messages.php:184
+msgid "Lines do not add up to the order total"
+msgstr ""
+
+#: src/Admin/Messages.php:185
+msgid "Nothing to fiscalize"
+msgstr ""
+
+#: src/Admin/Messages.php:186
+msgid "Refund lines not found in the sale receipt"
+msgstr ""
+
+#: src/Admin/Messages.php:187
+msgid "Refund amount differs from the lines"
+msgstr ""
+
+#: src/Admin/Messages.php:188
+msgid "The sale was not fiscalized"
+msgstr ""
+
+#: src/Admin/Messages.php:189
+msgid "Order not found"
+msgstr ""
+
+#: src/Admin/Messages.php:190
+msgid "Excise stamps needed"
+msgstr ""
+
+#: src/Admin/Messages.php:191
+msgid "WooCommerce has no refund for this order. Refund the customer first — the receipt covers the amount actually returned"
+msgstr ""
+
+#: src/Admin/Messages.php:192
+msgid "Manual mode"
+msgstr ""
+
+#: src/Admin/Messages.php:193
+msgid "Different trigger"
+msgstr ""
+
+#: src/Admin/Messages.php:194
+#: src/Admin/Tabs/Connection.php:53
+msgid "Access to Kasa lost"
+msgstr ""
+
+#: src/Admin/Messages.php:207
+msgid "The tax office does not know this key yet — receipts and forms would be rejected. Open Help: it takes one short form."
+msgstr ""
+
+#: src/Admin/Messages.php:208
+msgid "The tax cabinet did not accept this key. Open Help to see why."
+msgstr ""
+
+#: src/Admin/Messages.php:209
+msgid "The tax cabinet is not answering right now. Try again in a few minutes."
+msgstr ""
+
+#: src/Admin/Messages.php:210
+msgid "This key belongs to a different taxpayer than the one already connected."
+msgstr ""
+
+#: src/Admin/Messages.php:211
+msgid "DepositSign could not sign with these details. Replace the token on the Kasa page."
+msgstr ""
+
+#: src/Admin/Messages.php:212
+msgid "This key asks for a confirmation on every signature, so it cannot sign automatically. Turn that off in DepositSign or use another key."
+msgstr ""
+
+#: src/Admin/Messages.php:213
+msgid "MasterKit Kasa did not accept the automatic confirmation. Try again in a minute."
+msgstr ""
+
+#: src/Admin/Messages.php:215
+msgid "The key could not be checked."
+msgstr ""
+
+#: src/Admin/Messages.php:226
+#: src/Admin/Tabs/Connection.php:61
+msgid "Not connected"
+msgstr ""
+
+#: src/Admin/Messages.php:227
+#: src/Admin/Tabs/Connection.php:49
+msgid "Ready"
+msgstr ""
+
+#: src/Admin/Messages.php:228
+msgid "Blocked"
+msgstr ""
+
+#: src/Admin/Messages.php:229
+msgid "Closing"
+msgstr ""
+
+#: src/Admin/Messages.php:230
+#: src/Admin/Messages.php:264
+#: src/Admin/Tabs/Registers.php:267
+msgid "Closed"
+msgstr ""
+
+#: src/Admin/Messages.php:231
+#: src/Admin/Messages.php:297
+msgid "Error"
+msgstr ""
+
+#: src/Admin/Messages.php:244
+#: src/Admin/Tabs/Registers.php:274
+msgid "Shift open"
+msgstr ""
+
+#: src/Admin/Messages.php:246
+#: src/Admin/Tabs/Registers.php:275
+msgid "Shift closed — the register is taking a nap"
+msgstr ""
+
+#: src/Admin/Messages.php:246
+msgid "Shift status unknown"
+msgstr ""
+
+#: src/Admin/Messages.php:257
+msgid "Draft"
+msgstr ""
+
+#: src/Admin/Messages.php:258
+msgid "Signed"
+msgstr ""
+
+#: src/Admin/Messages.php:259
+#: src/Admin/Messages.php:260
+msgid "Submitted"
+msgstr ""
+
+#: src/Admin/Messages.php:261
+msgid "Accepted"
+msgstr ""
+
+#: src/Admin/Messages.php:262
+msgid "Registered"
+msgstr ""
+
+#: src/Admin/Messages.php:263
+msgid "Rejected"
+msgstr ""
+
+#: src/Admin/Messages.php:277
+msgid "20-ОПП trade point"
+msgstr ""
+
+#: src/Admin/Messages.php:278
+msgid "20-ОПП closing"
+msgstr ""
+
+#: src/Admin/Messages.php:279
+msgid "1-ПРРО register"
+msgstr ""
+
+#: src/Admin/Messages.php:280
+msgid "5-ПРРО cashier/seal"
+msgstr ""
+
+#: src/Admin/Messages.php:281
+#: src/Admin/Tabs/Registers.php:538
+msgid "Key notice"
+msgstr ""
+
+#: src/Admin/Messages.php:294
+#: src/Admin/Tabs/Registers.php:443
+msgid "Active"
+msgstr ""
+
+#: src/Admin/Messages.php:295
+msgid "Frozen"
+msgstr ""
+
+#: src/Admin/Messages.php:296
+msgid "Deleted"
+msgstr ""
+
+#: src/Admin/Messages.php:310
+msgid "10-digit tax number or passport series and number"
+msgstr ""
+
+#: src/Admin/Messages.php:311
+msgid "Digits, +, brackets and hyphens only"
+msgstr ""
+
+#: src/Admin/Messages.php:312
+msgid "UA and 17 digits"
+msgstr ""
+
+#: src/Admin/Messages.php:314
+msgid "Required"
+msgstr ""
+
+#. translators: 1: error code from Kasa, 2: request ID for support.
+#: src/Admin/Messages.php:333
+msgid "Kasa returned an error %1$s (request %2$s)."
+msgstr ""
+
+#. translators: %s: error code from Kasa.
+#: src/Admin/Messages.php:336
+msgid "Kasa returned an error %s."
+msgstr ""
+
+#: src/Admin/Orders.php:80
+#: src/Admin/Orders.php:84
+#: src/Admin/Orders.php:299
+msgid "PRRO receipt"
+msgstr ""
+
+#: src/Admin/Orders.php:129
+#: src/Admin/Orders.php:140
+#: src/Admin/Orders.php:334
+msgid "Fiscalize"
+msgstr ""
+
+#: src/Admin/Orders.php:134
+msgid "test"
+msgstr ""
+
+#: src/Admin/Orders.php:169
+msgid "Create PRRO receipt"
+msgstr ""
+
+#: src/Admin/Orders.php:203
+msgid "All receipts"
+msgstr ""
+
+#: src/Admin/Orders.php:203
+msgid "Without receipt"
+msgstr ""
+
+#. translators: %d: max number of orders.
+#: src/Admin/Orders.php:273
+msgid "MasterKasa: select at most %d orders at a time."
+msgstr ""
+
+#. translators: %d: number of orders.
+#: src/Admin/Orders.php:276
+msgid "MasterKasa: %d orders are queued for receipts. Refresh the list in a minute."
+msgstr ""
+
+#: src/Admin/Orders.php:327
+msgid "No receipt for this order yet."
+msgstr ""
+
+#: src/Admin/Orders.php:351
+msgid "Sale"
+msgstr ""
+
+#: src/Admin/Orders.php:351
+msgid "Return"
+msgstr ""
+
+#: src/Admin/Orders.php:354
+msgid "test register, not fiscal"
+msgstr ""
+
+#. translators: %s: fiscal number.
+#: src/Admin/Orders.php:359
+msgid "Receipt number: %s"
+msgstr ""
+
+#: src/Admin/Orders.php:361
+#: src/Privacy.php:126
+#: src/Receipts/CustomerLinks.php:66
+msgid "Check in the tax service"
+msgstr ""
+
+#: src/Admin/Orders.php:364
+#: src/Privacy.php:127
+msgid "Receipt for the customer"
+msgstr ""
+
+#: src/Admin/Orders.php:368
+#: src/Admin/Tabs/ReceiptCard.php:125
+msgid "Receipt tape"
+msgstr ""
+
+#: src/Admin/Orders.php:380
+#: src/Admin/Tabs/ReceiptCard.php:196
+msgid "What to fix"
+msgstr ""
+
+#: src/Admin/Orders.php:389
+msgid "Kasa returns a receipt by its lines. Delete this refund in WooCommerce and create it again with item quantities (or refund the whole order) — the receipt follows automatically."
+msgstr ""
+
+#: src/Admin/Orders.php:417
+msgid "Excise stamps"
+msgstr ""
+
+#: src/Admin/Orders.php:417
+msgid "Alcohol needs one excise stamp per unit. Scan or type them — one per line."
+msgstr ""
+
+#. translators: 1: product name, 2: quantity.
+#: src/Admin/Orders.php:421
+msgid "«%1$s» — %2$d pcs"
+msgstr ""
+
+#: src/Admin/Orders.php:423
+msgid "Save and fiscalize"
+msgstr ""
+
+#. translators: %s: fiscal number.
+#: src/Admin/Orders.php:476
+msgid "MasterKasa: receipt %s issued."
+msgstr ""
+
+#. translators: %s: reason.
+#: src/Admin/Orders.php:479
+msgid "MasterKasa: receipt skipped — %s"
+msgstr ""
+
+#. translators: %s: error text.
+#: src/Admin/Orders.php:482
+msgid "MasterKasa: receipt not issued — %s"
+msgstr ""
+
+#. translators: %s: error text.
+#: src/Admin/Orders.php:486
+msgid "MasterKasa: Kasa did not take the receipt yet — %s The plugin will try again automatically."
+msgstr ""
+
+#: src/Admin/Orders.php:488
+msgid "MasterKasa: Kasa accepted the receipt and is processing it. Refresh the order in a few seconds."
+msgstr ""
+
+#. translators: %s: reason.
+#: src/Admin/Orders.php:502
+msgid "MasterKasa: receipt not created — %s"
+msgstr ""
+
+#. translators: %d: number of return receipts.
+#: src/Admin/Orders.php:550
+msgid "MasterKasa: return receipts created: %d."
+msgstr ""
+
+#: src/Admin/Orders.php:580
+msgid "An excise stamp is longer than 64 characters."
+msgstr ""
+
+#: src/Admin/Page.php:67
+msgid "Overview"
+msgstr ""
+
+#. translators: 1: sales, 2: returns.
+#: src/Admin/Page.php:68
+#: src/Admin/Tabs/Help.php:203
+#: src/Admin/Tabs/Overview.php:206
+#: src/Billing/Tab.php:342
+msgid "Receipts"
+msgstr ""
+
+#: src/Admin/Page.php:69
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/Page.php:70
+#: src/Admin/Tabs/Overview.php:91
+#: src/Admin/Tabs/Registers.php:150
+#: src/Admin/Tabs/Registers.php:326
+#: src/Admin/Tabs/Registers.php:603
+msgid "Registers"
+msgstr ""
+
+#: src/Admin/Page.php:71
+#: src/Admin/Tabs/Keys.php:42
+msgid "Signing keys"
+msgstr ""
+
+#: src/Admin/Page.php:72
+msgid "Connection"
+msgstr ""
+
+#: src/Admin/Page.php:73
+#: src/Admin/Tabs/Keys.php:144
+#: src/Admin/Tabs/Keys.php:198
+msgid "Help"
+msgstr ""
+
+#: src/Admin/Page.php:109
+msgid "The status could not be refreshed. Reload the page in a minute."
+msgstr ""
+
+#: src/Admin/Page.php:217
+msgid "MasterKasa sections"
+msgstr ""
+
+#. translators: %s: time.
+#: src/Admin/Period.php:125
+msgid "Today, %s"
+msgstr ""
+
+#. translators: %s: time.
+#: src/Admin/Period.php:129
+msgid "Yesterday, %s"
+msgstr ""
+
+#: src/Admin/RegisterActions.php:155
+msgid "Key frozen"
+msgstr ""
+
+#: src/Admin/RegisterActions.php:173
+msgid "Key unfrozen"
+msgstr ""
+
+#: src/Admin/RegisterActions.php:192
+msgid "Signing disconnected"
+msgstr ""
+
+#: src/Admin/RegisterActions.php:213
+msgid "Duplicate key removed"
+msgstr ""
+
+#: src/Admin/RegisterActions.php:234
+msgid "Key checked"
+msgstr ""
+
+#: src/Admin/RegisterActions.php:292
+#: src/Admin/RegisterActions.php:470
+#: src/Admin/RegisterActions.php:617
+msgid "Submitted — the tax office usually answers in 5–20 minutes"
+msgstr ""
+
+#: src/Admin/RegisterActions.php:292
+msgid "Notice submitted"
+msgstr ""
+
+#: src/Admin/RegisterActions.php:320
+msgid "Tax cabinet data updated"
+msgstr ""
+
+#: src/Admin/RegisterActions.php:349
+msgid "Register activated"
+msgstr ""
+
+#: src/Admin/RegisterActions.php:382
+msgid "Register connected"
+msgstr ""
+
+#: src/Admin/RegisterActions.php:424
+msgid "Signer changed"
+msgstr ""
+
+#: src/Admin/RegisterActions.php:444
+msgid "Closing request submitted"
+msgstr ""
+
+#: src/Admin/RegisterActions.php:515
+msgid "Shift opened"
+msgstr ""
+
+#: src/Admin/RegisterActions.php:515
+msgid "Shift closed"
+msgstr ""
+
+#: src/Admin/RegisterActions.php:610
+msgid "This register already exists in the tax office. Connect it from the Registers page."
+msgstr ""
+
+#: src/Admin/RegisterActions.php:614
+#: src/Admin/Tabs/Registers.php:603
+msgid "This certificate is already in the tax registry — no need to file 5-ПРРО again. All that is left is to connect the register on the Registers page."
+msgstr ""
+
+#: src/Admin/RegisterActions.php:667
+msgid "Register groups changed"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:51
+msgid "Site address changed"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:55
+#: src/Admin/Tabs/Connection.php:59
+msgid "Setup error"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:59
+msgid "Setting up"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:86
+msgid "Confirmation is not finished"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:97
+msgid "Start again"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:98
+msgid "Dismiss"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:110
+#: src/Admin/Tabs/Connection.php:120
+#: src/Admin/Tabs/Overview.php:70
+#: src/Health.php:67
+msgid "Connection to Kasa"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:124
+msgid "What went wrong"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:127
+msgid "Next attempt"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:129
+msgid "Organization"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:130
+msgid "Owner email"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:131
+msgid "Owner confirmed with a signing key"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:131
+#: src/Admin/Tabs/Settings.php:387
+#: src/Health.php:316
+msgid "yes"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:131
+#: src/Admin/Tabs/Settings.php:387
+#: src/Health.php:316
+msgid "no"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:132
+#: src/Health.php:303
+msgid "Connected site address"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:134
+msgid "Current site address"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:136
+msgid "Connected"
+msgstr ""
+
+#. translators: 1: date, 2: days left.
+#: src/Admin/Tabs/Connection.php:142
+msgid "%1$s (%2$d days left)"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:144
+msgid "Access key valid until"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:153
+msgid "Accepted offer version"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:155
+msgid "New offer version"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:159
+msgid "works: Kasa notifies the site about receipts"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:162
+msgid "polling: Kasa did not accept the webhook address, the plugin asks Kasa for receipt status itself."
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:164
+msgid "Kasa notifications"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:169
+msgid "Register keys waiting for confirmation"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:170
+msgid "The owner of the organization is confirmed with a signing key, so Kasa issues register keys only after a signature on its page."
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:173
+#: src/Admin/Tabs/Registers.php:185
+#: src/Admin/Tabs/Registers.php:453
+msgid "Confirm the register key"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:180
+msgid "Update from Kasa"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:184
+msgid "Retry now"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:190
+msgid "Disconnect from Kasa"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:193
+msgid "Disconnect the site from Kasa? The access keys of the site and its registers will be revoked and open shifts closed. The fiscal archive, the signing key details and the balance stay in Kasa; receipts stay on this site. Kasa will ask you to confirm on its page."
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:197
+msgid "“Connect again” opens the Kasa page: choose the same organization to issue new keys for this site, or another one."
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:219
+msgid "Connection history"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:234
+msgid "Connected to Kasa"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:235
+msgid "Connected to Kasa again"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:236
+msgid "Disconnected from Kasa"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:237
+msgid "Kasa keys removed from this site"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:238
+msgid "Kasa stopped accepting the access key"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:239
+msgid "The site address changed"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:240
+msgid "Kasa saved the new site address"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:241
+msgid "New access key issued"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:242
+msgid "Old access key revoked"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:243
+msgid "Setup step failed"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:244
+msgid "Register key issued"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:245
+msgid "Register key waits for confirmation"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:246
+msgid "Kasa notifications switched on"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:247
+msgid "Kasa did not accept the notification address"
+msgstr ""
+
+#: src/Admin/Tabs/Connection.php:248
+msgid "Action confirmed on the Kasa page"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:44
+msgid "Getting started"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:47
+msgid "Is the test register fiscal?"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:49
+msgid "No. It prints real-looking receipts marked «ТЕСТОВА КАСА — ЧЕК НЕ Є ФІСКАЛЬНИМ». Use it to try the flow, then switch to a fiscal register."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:50
+#: src/Admin/Tabs/Help.php:85
+msgid "Open Overview"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:53
+msgid "Gift cards: when is a receipt needed?"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:55
+msgid "Twice. The first receipt covers the sale of the gift card itself (money received). The second is issued when the customer takes goods against it: the tax service treats that as a settlement operation — the receipt lists the actual goods, and the payment form is cashless, specified as «gift certificate»."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:57
+msgid "Settings → Payment methods: turn on the payment method your gift card plugin adds."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:58
+msgid "Choose «Gift certificate» in the «Payment kind on receipt» column."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:60
+msgid "The receipt for selling the gift card is created the usual way — by the payment method used to buy it."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:61
+#: src/Admin/Tabs/Help.php:73
+msgid "Open Settings"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:64
+msgid "When is a receipt created automatically?"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:66
+msgid "On the trigger you choose, for the payment methods you tick, in hryvnias or — with “Orders in another currency” on — at the NBU rate."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:68
+msgid "Settings → «Automatically»."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:69
+msgid "Choose the trigger: paid, completed or whichever comes first."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:70
+msgid "Tick the payment methods to fiscalize."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:72
+msgid "Completed but unpaid orders (cash on delivery) wait until the money arrives."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:76
+msgid "How do I connect the site to MasterKit Kasa again?"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:78
+msgid "Connection tab → «Connect again». The Kasa page opens: confirm your email with a code and choose the same organization. New access and register keys are issued for this site; receipts and settings stay."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:79
+#: src/Admin/Tabs/Help.php:91
+msgid "Open Connection"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:82
+msgid "The site address has changed"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:84
+msgid "Kasa keys are bound to the site address, so after a move MasterKasa stops issuing receipts and asks what happened: «This is the same site» confirms the new address on the Kasa page; «This is a copy of the site» removes the keys from the copy only."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:88
+msgid "How do I disconnect the site from Kasa?"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:90
+msgid "Connection tab → «Disconnect from Kasa». Kasa confirms it on its page with a code from a letter or a DepositSign signature, then revokes the keys of this site. Receipts and their history stay on the site."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:96
+msgid "Keys and registers"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:99
+msgid "Why don't I need codes or extra signatures for every receipt?"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:101
+msgid "Your DepositSign key token is your consent: MasterKit Kasa signs receipts and tax forms with it on the server. Critical actions — connecting or replacing a key, issuing register keys, bookkeeping access, disconnecting the site — are confirmed once on the Kasa page with your signature or a code from a letter."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:102
+#: src/Admin/Tabs/Help.php:114
+#: src/Admin/Tabs/Help.php:156
+#: src/Admin/Tabs/Help.php:167
+#: src/Admin/Tabs/Help.php:178
+#: src/Admin/Tabs/Help.php:185
+#: src/Admin/Tabs/Help.php:198
+msgid "Open Signing keys"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:105
+msgid "The tax office does not accept my key"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:107
+msgid "A new key must be registered with the tax office once. MasterKasa submits the notice for you."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:109
+msgid "Signing keys → «DepositSign key and your company»."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:110
+msgid "Fill in «Register the key with the tax office» and submit."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:111
+msgid "Wait for the tax office receipt, then about 1.5 hours more. MasterKasa rechecks the key by itself for up to two days: every 15 minutes at first, then hourly."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:113
+msgid "Press «Help» next to the key for a step-by-step guide."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:117
+msgid "Only one register can be active — why?"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:119
+msgid "Every order must know exactly which register fiscalizes it. The test register is always there as a fallback."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:120
+#: src/Admin/Tabs/Help.php:137
+msgid "Open Registers"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:125
+msgid "E-signature (KEP) and DepositSign"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:128
+msgid "Why does a register need a qualified e-signature (KEP)?"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:130
+msgid "Every receipt, every shift open and close, and every form sent to the tax service is signed with a qualified electronic signature (KEP). Without it the tax service rejects the receipt. MasterKasa signs with your key, which is kept in the DepositSign cloud."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:133
+msgid "Personal key or electronic seal?"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:135
+msgid "A personal KEP signs on behalf of a person — a sole proprietor or a cashier. An electronic seal signs on behalf of the company and is not tied to a cashier: one seal can serve several registers. Kasa detects the type from the certificate."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:136
+msgid "A seal is declared for each register with form 5-PRRO — MasterKasa files it for you in the register wizard. Registers sharing a seal share its DepositSign limits, and freezing it or replacing its token affects all of them at once."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:140
+msgid "Which keys work?"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:142
+msgid "A qualified certificate (DSTU 4145) whose key is kept in DepositSign. Key files (.dat, .pfx, .p12, .jks) and hardware tokens don't work: the private key never leaves DepositSign."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:143
+msgid "A key that requires confirming every signature (2FA) can't be used — the register signs automatically when nobody is around."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:146
+msgid "How do I connect a DepositSign key?"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:148
+msgid "You need three things from your DepositSign account: the Client ID, a token for this specific key, and the key password. They are entered on the Kasa page, not on this site."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:150
+msgid "In your DepositSign account, create a token for the key you'll sign with."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:151
+msgid "In MasterKasa, open Signing keys → «Connect a DepositSign key»."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:152
+msgid "On the Kasa page, enter the Client ID, token and key password and confirm."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:153
+msgid "Back on the site, MasterKasa checks the key in the tax cabinet and loads your company details."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:155
+msgid "The first key also confirms the owner of the organization in Kasa and accepts the public offer with the same signature. If the tax service doesn't know the key yet, MasterKasa offers to file the KEP notice."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:159
+msgid "Where are the token and password stored?"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:161
+msgid "Only in MasterKit Kasa, encrypted in the signing service. You type them on the Kasa page; they never reach this site, and MasterKasa doesn't store, display or log them."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:164
+msgid "Can MasterKasa sign without my knowledge?"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:166
+msgid "The connected token is your consent. It signs only the receipts, shifts and forms you start in MasterKasa or that are created automatically by your settings. You can stop signing any time: freeze the key or disconnect it."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:170
+msgid "I reissued the token or changed the key password"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:172
+msgid "The old token stops working and MasterKasa flags the key as having an invalid DepositSign token. Replace the token — registers keep working without reconnecting."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:174
+msgid "Signing keys → «Replace token» next to the key."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:175
+msgid "Enter the new token and password on the Kasa page."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:177
+msgid "Operations already in flight finish with the old token; new ones are signed with the new token."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:181
+msgid "Freeze or disconnect a key?"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:183
+msgid "Freezing is a pause: no new signatures, receipts already issued are still delivered, and one click unfreezes it. Disconnecting closes open shifts on this key's registers and removes the key from MasterKit Kasa."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:184
+msgid "To revoke access for good, reissue the token in your DepositSign account after disconnecting."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:188
+msgid "My certificate is about to expire"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:190
+msgid "The Signing keys tab shows how many days are left. A new certificate is a new key: connect it and register it with the tax service."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:192
+msgid "Get a new certificate in DepositSign and create a token for it."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:193
+msgid "Connect it on the Signing keys tab."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:194
+msgid "File the KEP notice if MasterKasa suggests it."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:195
+msgid "Assign the new key as the register's signer (5-PRRO) in the register wizard."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:197
+msgid "An expired key can't sign: receipts wait in the queue until you connect a new one."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:206
+msgid "What happens on the receipt for an order in a foreign currency?"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:208
+msgid "A fiscal receipt is always in hryvnia. With “Orders in another currency” on (Settings → Receipt options), MasterKasa converts the amounts at the official NBU rate for the settlement date — the day the receipt is issued, Kyiv time. Off — such an order is skipped with «Not in hryvnias»."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:210
+msgid "The rate is taken from bank.gov.ua once per currency and date and stored; later receipts on the same day use the stored one."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:211
+msgid "Prices are converted per unit and rounded to the kopiyka; the receipt total is the sum of the converted lines."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:212
+msgid "A refund is converted at the rate of the sale receipt, so the return receipt matches the sale."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:213
+msgid "The receipt card shows the order amount in its currency and the rate."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:215
+msgid "If the NBU has no rate for that date (a future date, a rare currency, the service is down), no receipt is created — «No NBU rate». In automatic mode MasterKasa tries again by itself; by hand, press «Fiscalize» on the order later."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:219
+msgid "Can I cancel a fiscal receipt?"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:221
+msgid "No — fiscal receipts are final. Refund the order in WooCommerce with item quantities and MasterKasa issues a return receipt."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:225
+msgid "What if the tax service is down?"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:227
+msgid "Receipts wait in the queue and go out automatically. Nothing is lost and nothing is issued twice."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:232
+msgid "WordPress and the server"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:235
+msgid "Receipts wait for a long time: WP-Cron and the system cron"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:237
+msgid "MasterKasa sends receipts, polls the tax service and checks keys in Action Scheduler tasks, which WP-Cron runs when someone visits the site. On a quiet site or with DISABLE_WP_CRON, set up a system cron that calls wp-cron.php every minute."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:238
+msgid "In the hosting control panel, add a cron job: wget -q -O - https://your-site/wp-cron.php every minute."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:239
+msgid "Tools → Site Health warns when MasterKasa tasks are overdue."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:242
+msgid "What is MASTERKASA_KEY?"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:244
+msgid "The key that encrypts the Kasa access keys stored on this site. Without it MasterKasa derives the key from AUTH_KEY and SECURE_AUTH_KEY, and changing them makes the stored keys unreadable — the site then has to be connected again."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:245
+msgid "Add define( 'MASTERKASA_KEY', '<random string of 32+ characters>' ); to wp-config.php, preferably before connecting."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:246
+msgid "Tools → Site Health shows whether the constant is set."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:249
+msgid "How much does it cost?"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:251
+msgid "MasterKit Kasa charges for fiscal operations under its public offer. The test register is always free."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:283
+msgid "Help center"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:283
+msgid "Short answers to the questions merchants ask most. Everything happens inside MasterKasa — no need to open the tax cabinet or the DepositSign API."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:284
+msgid "Search help…"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:285
+msgid "Search"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:289
+msgid "Quick start"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:291
+msgid "First receipt"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:291
+msgid "Print a free test receipt in one click."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:292
+msgid "Connect your key"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:292
+msgid "The DepositSign token is entered on the Kasa page and is your consent."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:293
+msgid "Site and server"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:293
+msgid "Cron, the encryption key and what it costs."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:334
+msgid "Nothing matches your search."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:334
+msgid "Clear search"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:336
+msgid "Site check"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:337
+msgid "Tools → Site Health checks the connection to Kasa, background tasks, the encryption key, the site address and key expiry dates."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:339
+msgid "Open Site Health"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:341
+msgid "Still need help?"
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:342
+msgid "Write to us — a real person answers."
+msgstr ""
+
+#: src/Admin/Tabs/Help.php:343
+msgid "Email us"
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:26
+msgid "The tax office does not know your key yet"
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:27
+msgid "The tax office receipt says: “Invalid signature — the certificate is not in the register of registered certificates”. Or MasterKasa shows: “The certificate is not in the tax office registry”."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:28
+msgid "The key is new and the tax office has not added it to its registry yet. Until the key is in the registry, the tax office rejects everything signed with it: both receipts and register applications."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:30
+msgid "Right here, under the company details, a “Register the key with the tax office” block appears. Nothing else needs to be opened."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:31
+msgid "Say whose key it is: full name and tax ID of the owner and the role — “Director” for the personal key of the head or “Seal” for an electronic seal. Add a contact phone."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:32
+msgid "Click “Submit notice”. Through MasterKit Kasa, MasterKasa fills in the J1391105 (company) or F1391105 (sole trader) notice itself, signs it with this very DepositSign key and sends it to the tax office."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:33
+msgid "The notice status is shown right here: “Submitted” → “Registered”. The tax office usually sends receipt no. 2 within a few minutes, sometimes within one working day."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:34
+msgid "After the receipt, be patient: the tax office does not update the registry at once. From experience, the register state request starts working about 40 minutes later, and signing documents (receipts, applications) about 30 minutes after that. About an hour and a half in total."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:35
+msgid "During this time the errors “the certificate is not in the registry” or “no access to the PRRO” are normal. Change nothing and do not submit the notice again: MasterKasa checks the key itself for up to two days — every 15 minutes at first, then hourly — and shows when everything works."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:37
+msgid "If the tax office rejected the notice, the text of its answer appears next to the status. Fix the details in the same block and submit again."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:40
+msgid "The tax cabinet does not let this key in"
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:41
+msgid "MasterKasa shows: “The electronic cabinet rejected the signature”."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:42
+msgid "The cabinet did not recognise the key as a key of this taxpayer, or the key is invalid."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:44
+msgid "Make sure this is the key of the head or the electronic seal of exactly the company or sole trader whose store you are connecting."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:45
+msgid "Check the certificate expiry date: an expired key must be reissued at your certification centre (QTSP)."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:46
+msgid "In the DepositSign cabinet, check that the token was created for this key and not for another one."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:47
+msgid "If the key is new, first go through the section “The tax office does not know your key yet”."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:51
+msgid "A key of another taxpayer"
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:52
+msgid "MasterKasa shows: the tax number in the key does not match the company already connected."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:53
+msgid "One taxpayer is connected to one store. The key belongs to another company or another sole trader."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:55
+msgid "Connect the key of the head or the seal of the same company already shown in MasterKasa."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:56
+msgid "If the store really moved to another taxpayer, write to us and we will move the register correctly."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:60
+msgid "DepositSign did not sign the document"
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:61
+msgid "MasterKasa shows a signing error or “the details do not fit”."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:62
+msgid "The cloud key storage could not sign the document with these details."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:64
+msgid "Click “Replace token” and on the Kasa page check the Client ID, the token and the key password — they are easy to mix up or to copy with a space."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:65
+msgid "In the DepositSign cabinet, turn off two-factor confirmation (2FA) for this token. Otherwise every signature waits for your phone and automatic receipts are impossible."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:66
+msgid "Make sure the token is not revoked and has not expired. If needed, create a new token and replace it on the Kasa page."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:70
+msgid "The tax cabinet is temporarily not answering"
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:71
+msgid "MasterKasa shows: “The electronic cabinet is unavailable”."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:72
+msgid "The tax office is not answering right now. Your key may be fine."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:74
+msgid "Change nothing — just check the key again in a few minutes."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:75
+msgid "If the cabinet does not answer for more than an hour, write to us: we will check the state of MasterKit Kasa and the connection to the tax office."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:92
+msgid "The tax office does not accept the key: what to do"
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:93
+msgid "MasterKasa checks your key at once: through MasterKit Kasa it goes to the taxpayer's Electronic cabinet with it and looks whether the tax office knows it. Everything happens here, in the plugin — no need to open the cabinet separately. Find your situation below."
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:98
+msgid "Sign"
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:99
+msgid "What it means"
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:100
+msgid "What to do"
+msgstr ""
+
+#: src/Admin/Tabs/KepHelp.php:110
+msgid "When everything is done, click “Check the key again”. Nothing has to be entered again."
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:43
+msgid "Keys live in DepositSign — MasterKasa never stores them. The token is entered on the Kasa page and is stored only in Kasa: connecting it is your consent to sign receipts."
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:48
+msgid "DepositSign key and your company"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:67
+msgid "No keys yet"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:67
+msgid "Connect a DepositSign key to run a fiscal register."
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:70
+msgid "Key"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:70
+msgid "Type"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:70
+msgid "Valid until"
+msgstr ""
+
+#. translators: %s: fiscal numbers.
+#: src/Admin/Tabs/Keys.php:79
+msgid "Signs register %s"
+msgstr ""
+
+#. translators: %s: fiscal numbers.
+#: src/Admin/Tabs/Keys.php:79
+msgid "Signs no register"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:80
+#: src/Admin/Tabs/Keys.php:239
+#: src/Admin/Tabs/Registers.php:313
+msgid "Seal"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:80
+msgid "Personal"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:83
+msgid "Expired"
+msgstr ""
+
+#. translators: %d: days left.
+#: src/Admin/Tabs/Keys.php:86
+msgid "%d day left"
+msgid_plural "%d days left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Tabs/Keys.php:91
+msgid "Freeze"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:93
+msgid "Unfreeze"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:95
+msgid "Replace token"
+msgstr ""
+
+#. translators: %s: key name.
+#: src/Admin/Tabs/Keys.php:97
+msgid "Disconnect signing"
+msgstr ""
+
+#. translators: %s: key name.
+#: src/Admin/Tabs/Keys.php:97
+msgid "Disconnect signing with «%s»?"
+msgstr ""
+
+#. translators: %s: key name.
+#: src/Admin/Tabs/Keys.php:97
+msgid "Open shifts on its registers are closed first, then the key is removed from MasterKit Kasa. To revoke it for good, reissue the token in your DepositSign cabinet."
+msgstr ""
+
+#. translators: %s: key name.
+#: src/Admin/Tabs/Keys.php:103
+msgid "This certificate is already connected as «%s». Replace the token in that key and remove this duplicate."
+msgstr ""
+
+#. translators: %s: key name.
+#: src/Admin/Tabs/Keys.php:105
+msgid "Replace token in «%s»"
+msgstr ""
+
+#. translators: %s: key name.
+#: src/Admin/Tabs/Keys.php:107
+msgid "Remove duplicate"
+msgstr ""
+
+#. translators: %s: key name.
+#: src/Admin/Tabs/Keys.php:107
+msgid "Remove the duplicate key? It signs no register; the key «%s» stays."
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:121
+msgid "The token of your cloud key is entered on the Kasa page and stays only in Kasa. Connecting it is your consent to sign receipts — MasterKasa checks the key right away in the tax cabinet and loads your company data."
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:123
+msgid "The first key confirms the owner of this organization in Kasa: Kasa shows the statement to sign on its page, and with the same signature you accept the public offer. After that, critical actions (keys, access, disconnecting) are confirmed with this key on the Kasa page."
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:125
+#: src/Admin/Tabs/Overview.php:377
+#: src/Admin/Tabs/Registers.php:130
+msgid "Connect a DepositSign key"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:145
+#: src/Admin/Tabs/Keys.php:199
+msgid "Check the key again"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:154
+msgid "Notice to the tax office"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:156
+msgid "The tax office usually answers within minutes. After acceptance the registry updates in about 1.5 hours. MasterKasa checks the key by itself for up to two days: every 15 minutes at first, then hourly."
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:159
+msgid "The tax office rejected the notice. Fix the details and submit again."
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:164
+msgid "Is the key already registered with the tax office?"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:164
+msgid "The tax cabinet has not answered yet. Tell us how it is: we keep checking anyway and update the status as soon as the cabinet replies."
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:165
+msgid "Yes, it is registered"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:166
+msgid "Not yet registered"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:170
+msgid "You told us the key is registered. We keep checking the tax cabinet for up to two days — the status will update on its own."
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:171
+msgid "The key is not registered"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:181
+msgid "Tax ID"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:182
+msgid "Tax office"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:183
+msgid "Trade points in the cabinet"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:184
+msgid "Registers in the cabinet"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:190
+msgid "Company data will appear after the tax cabinet answers."
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:193
+msgid "Key is registered"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:194
+msgid "Key is not registered yet"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:195
+msgid "Not checked yet"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:197
+msgid "Tax office registry"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:201
+msgid "Connect another key"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:228
+msgid "Register the key with the tax office"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:228
+msgid "MasterKasa fills in the J1391105 / F1391105 notice, signs it with this key and sends it to the tax office through MasterKit Kasa. You only confirm who owns the key."
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:230
+#: src/Admin/Tabs/Keys.php:247
+msgid "A J1391105 notice puts your key into the tax service registry. Without it no application is accepted."
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:233
+msgid "Full name"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:233
+msgid "Key owner's full name"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:234
+msgid "Tax ID (РНОКПП)"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:234
+msgid "Owner's tax ID (РНОКПП)"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:236
+msgid "Position"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:236
+#: src/Admin/Tabs/Registers.php:675
+msgid "Role"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:238
+msgid "Director"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:240
+msgid "Authorised person"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:246
+msgid "Contact phone"
+msgstr ""
+
+#: src/Admin/Tabs/Keys.php:248
+msgid "Submit notice"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:57
+msgid "MasterKasa issues receipts through the MasterKit Kasa service. The button opens the Kasa page (kasa-api.masterkit.ua): there you confirm your email with a code from a letter and accept the public offer. Kasa receives the address and the name of this site. The Kasa access keys are stored on this site encrypted."
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:59
+#: src/Admin/Tabs/Overview.php:358
+msgid "Connect to Kasa"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:72
+msgid "The saved Kasa keys cannot be decrypted: WordPress security keys (AUTH_KEY, SECURE_AUTH_KEY) were probably changed. Connect to Kasa again. Tools → Site Health explains how to avoid this."
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:116
+msgid "First fiscal receipt — done!"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:116
+msgid "The tax office has it. From now on MasterKasa keeps the tape rolling."
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:118
+msgid "See it in the tax cabinet"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:120
+#: src/Admin/Tabs/Registers.php:242
+msgid "Close"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:151
+msgid "Active register"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:153
+msgid "No active register yet"
+msgstr ""
+
+#. translators: %s: time.
+#: src/Admin/Tabs/Overview.php:161
+#: src/Admin/Tabs/Registers.php:164
+msgid "Opened %s"
+msgstr ""
+
+#. translators: %s: time.
+#: src/Admin/Tabs/Overview.php:164
+#: src/Admin/Tabs/Registers.php:167
+msgid "Closed %s"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:203
+msgid "Last 30 days"
+msgstr ""
+
+#. translators: 1: sales, 2: returns.
+#: src/Admin/Tabs/Overview.php:206
+msgid "%1$d sales · %2$d returns"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:207
+msgid "Fiscal sales"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:208
+#: src/Admin/Tabs/Registers.php:270
+#: src/Admin/Tabs/Registers.php:296
+msgid "Refunds"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:221
+msgid "This period"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:244
+msgid "Show setup guide"
+msgstr ""
+
+#. translators: 1: steps done, 2: total.
+#: src/Admin/Tabs/Overview.php:248
+msgid "Setup guide"
+msgstr ""
+
+#. translators: 1: steps done, 2: total.
+#: src/Admin/Tabs/Overview.php:248
+msgid "%1$d of %2$d done"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:253
+msgid "Continue setup"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:254
+msgid "Hide guide"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:266
+msgid "Fresh from the tape"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:268
+msgid "Your first receipt is one click away"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:268
+msgid "Print a test receipt now. It is not fiscal, so nothing goes to the tax office yet."
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:277
+#: src/Admin/Tabs/ReceiptCard.php:113
+#: src/Admin/Tabs/Receipts.php:61
+msgid "Receipt log"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:289
+msgid "Set up MasterKasa"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:291
+msgid "All set"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:291
+msgid "MasterKasa is ready. Receipts will be created the way you chose."
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:291
+#: src/Admin/Tabs/Overview.php:325
+msgid "Go to Overview"
+msgstr ""
+
+#. translators: 1: step number, 2: total.
+#: src/Admin/Tabs/Overview.php:313
+msgid "Step %1$d of %2$d"
+msgstr ""
+
+#. translators: 1: step number, 2: total.
+#: src/Admin/Tabs/Overview.php:313
+#: src/Admin/Tabs/RegisterSettings.php:110
+msgid "Done"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:321
+msgid "Back"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:323
+msgid "Next"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:323
+msgid "Skip for now"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:325
+msgid "Finish later"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:368
+msgid "Your test receipt"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:380
+msgid "A register from the tax cabinet can be connected in a minute. A new one needs the tax service to approve the forms, which can take up to a working day — you can finish the rest meanwhile."
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:380
+msgid "Registers from the tax cabinet"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:385
+#: src/Admin/Tabs/Registers.php:364
+msgid "Create register"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:396
+#: src/Admin/Tabs/Settings.php:217
+msgid "Manually — a Fiscalize button on each order"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:398
+#: src/Admin/Tabs/Settings.php:218
+msgid "Automatically — right after the trigger below"
+msgstr ""
+
+#: src/Admin/Tabs/Overview.php:400
+msgid "Automatic mode needs a store in hryvnias or conversion at the NBU rate (Settings → Receipt options)."
+msgstr ""
+
+#. translators: 1: line name, 2: what is wrong.
+#: src/Admin/Tabs/ReceiptCard.php:49
+msgid "Line «%1$s»: %2$s"
+msgstr ""
+
+#. translators: 1: payment number, 2: what is wrong.
+#: src/Admin/Tabs/ReceiptCard.php:52
+msgid "Payment %1$d: %2$s"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:70
+msgid "Queued"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:71
+msgid "Kasa accepted the receipt for signing"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:72
+msgid "Receipt issued"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:73
+msgid "Receipt not issued"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:74
+msgid "Receipt skipped"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:75
+msgid "Kasa did not answer — will try again"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:76
+msgid "Result unknown — checking with Kasa"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:78
+msgid "Waiting for a top-up of the Kasa balance"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:79
+msgid "Sent again"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:80
+msgid "Kasa did not allow a retry"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:81
+msgid "Receipt queued for email to the customer"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:82
+msgid "Receipt emailed to the customer"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:83
+msgid "Receipt not emailed to the customer"
+msgstr ""
+
+#. translators: 1: currency code, 2: NBU rate, 3: settlement date.
+#: src/Admin/Tabs/ReceiptCard.php:87
+msgid "Converted from %1$s at the NBU rate %2$s for %3$s"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:92
+msgid "email delivery is not set up in MasterKit Kasa"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:116
+msgid "Receipt not found"
+msgstr ""
+
+#. translators: %s: order number.
+#: src/Admin/Tabs/ReceiptCard.php:123
+msgid "Receipt %s"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:127
+msgid "Public link for the customer"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:127
+#: src/Admin/Tabs/RegisterSettings.php:110
+#: src/Billing/Tab.php:292
+msgid "Copied"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:127
+#: src/Admin/Tabs/RegisterSettings.php:110
+msgid "Copy"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:131
+msgid "Receipt online"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:131
+#: src/Admin/Tabs/ReceiptCard.php:132
+msgid "Check the receipt with the tax service"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:135
+msgid "Printing…"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:135
+msgid "The tape will appear once the receipt is issued."
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:138
+msgid "Check in the tax cabinet"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:146
+msgid "History"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:161
+#: src/Admin/Tabs/ReceiptCard.php:221
+#: src/Privacy.php:106
+msgid "Sale receipt"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:168
+#: src/Admin/Tabs/Registers.php:440
+#: src/Privacy.php:113
+msgid "Fiscal number"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:169
+msgid "Local number"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:170
+#: src/Billing/Tab.php:270
+#: src/Privacy.php:117
+msgid "Issued"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:171
+msgid "Mode"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:171
+msgid "Offline (will be delivered)"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:171
+msgid "Online"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:173
+msgid "Payment"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:181
+msgid "Order amount"
+msgstr ""
+
+#. translators: 1: currency code, 2: rate in hryvnias, 3: settlement date.
+#: src/Admin/Tabs/ReceiptCard.php:184
+msgid "NBU rate"
+msgstr ""
+
+#. translators: 1: currency code, 2: rate in hryvnias, 3: settlement date.
+#: src/Admin/Tabs/ReceiptCard.php:184
+msgid "1 %1$s = %2$s UAH on %3$s"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:192
+msgid "Last error"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:227
+msgid "Return receipts"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:247
+msgid "Line item details"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:247
+msgid "What went into the tax document. An empty field means the detail is missing on the product or switched off in settings."
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:248
+msgid "Product"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:248
+msgid "Product code"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:248
+#: src/Product/Fields.php:596
+#: src/Product/Fields.php:611
+msgid "UKTZED"
+msgstr ""
+
+#: src/Admin/Tabs/ReceiptCard.php:248
+#: src/Admin/Tabs/Settings.php:359
+msgid "Barcode"
+msgstr ""
+
+#: src/Admin/Tabs/Receipts.php:66
+msgid "Search by order number or customer"
+msgstr ""
+
+#: src/Admin/Tabs/Receipts.php:68
+msgid "Today"
+msgstr ""
+
+#: src/Admin/Tabs/Receipts.php:69
+msgid "This week"
+msgstr ""
+
+#: src/Admin/Tabs/Receipts.php:70
+msgid "All time"
+msgstr ""
+
+#: src/Admin/Tabs/Receipts.php:71
+msgid "Custom"
+msgstr ""
+
+#: src/Admin/Tabs/Receipts.php:73
+#: src/Billing/Tab.php:342
+msgid "Period"
+msgstr ""
+
+#: src/Admin/Tabs/Receipts.php:79
+msgid "From"
+msgstr ""
+
+#: src/Admin/Tabs/Receipts.php:80
+msgid "To"
+msgstr ""
+
+#: src/Admin/Tabs/Receipts.php:81
+msgid "Rows"
+msgstr ""
+
+#. translators: %d: rows per page.
+#: src/Admin/Tabs/Receipts.php:84
+msgid "%d per page"
+msgstr ""
+
+#: src/Admin/Tabs/Receipts.php:87
+msgid "Filter"
+msgstr ""
+
+#: src/Admin/Tabs/Receipts.php:89
+msgid "Oldest first"
+msgstr ""
+
+#: src/Admin/Tabs/Receipts.php:89
+msgid "Newest first"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:39
+msgid "The tax service usually answers within minutes, sometimes it takes a few hours. Until it does, the register keeps working."
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:42
+msgid "The tax service usually answers within minutes. The register can only sign about an hour and a half later, once the tax service opens access to the key."
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:44
+msgid "The tax service usually answers within minutes, sometimes it takes a few hours."
+msgstr ""
+
+#. translators: %s: email.
+#: src/Admin/Tabs/Registers.php:55
+msgid "MasterKasa waits for the tax service receipt and emails the outcome to %s. You can close this page — nothing is lost."
+msgstr ""
+
+#. translators: %s: email.
+#: src/Admin/Tabs/Registers.php:55
+msgid "MasterKasa waits for the tax service receipt and shows the outcome here. The shop email is not known yet, so no message will be sent."
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:66
+msgid "Send to the tax service?"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:77
+msgid "Before you send this to the tax service"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:78
+msgid "How long it takes"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:78
+msgid "How you'll know"
+msgstr ""
+
+#. translators: 1: how long it takes, 2: email.
+#: src/Admin/Tabs/Registers.php:90
+msgid "%1$s We'll email the outcome to %2$s; you don't have to keep this page open."
+msgstr ""
+
+#. translators: %s: how long it takes.
+#: src/Admin/Tabs/Registers.php:90
+msgid "%s The outcome will appear on this page."
+msgstr ""
+
+#. translators: %s: how long it takes.
+#: src/Admin/Tabs/Registers.php:91
+msgid "Sent to the tax service"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:150
+#: src/Admin/Tabs/Registers.php:327
+#: src/Admin/Tabs/Registers.php:531
+msgid "Manage registers"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:156
+msgid "Active now"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:159
+#: src/Admin/Tabs/Registers.php:191
+msgid "Receipts here are NOT fiscal — perfect for trying things out."
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:172
+msgid "Open shift"
+msgstr ""
+
+#. translators: %s: register name.
+#: src/Admin/Tabs/Registers.php:176
+#: src/Admin/Tabs/RegisterSettings.php:62
+msgid "Close shift (Z-report)"
+msgstr ""
+
+#. translators: %s: register name.
+#: src/Admin/Tabs/Registers.php:176
+#: src/Admin/Tabs/RegisterSettings.php:69
+msgid "Close the shift on «%s»?"
+msgstr ""
+
+#. translators: %s: register name.
+#: src/Admin/Tabs/Registers.php:176
+#: src/Admin/Tabs/RegisterSettings.php:69
+msgid "MasterKit Kasa closes the shift and files the Z-report with the tax office. The next receipt opens a new shift automatically."
+msgstr ""
+
+#. translators: %s: fiscal number.
+#: src/Admin/Tabs/Registers.php:184
+msgid "Register %s is connected, but its key is not issued yet: confirm it on the Kasa page. Until then the register cannot become active."
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:191
+msgid "Test register"
+msgstr ""
+
+#. translators: %s: register name.
+#: src/Admin/Tabs/Registers.php:209
+msgid "«%s» becomes the active register — it will issue the receipts."
+msgstr ""
+
+#. translators: 1: new register, 2: previous register.
+#: src/Admin/Tabs/Registers.php:212
+msgid "Only one register can be active. «%1$s» takes over; the shift on «%2$s» is open and stays open until it closes by itself at 23:45 or you close it manually."
+msgstr ""
+
+#. translators: 1: new register, 2: previous register.
+#: src/Admin/Tabs/Registers.php:215
+msgid "Only one register can be active. «%1$s» takes over from «%2$s»."
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:219
+msgid "Make active"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:225
+msgid "Switch the active register?"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:240
+#: src/Admin/Tabs/Registers.php:272
+msgid "Z report"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:240
+#: src/Admin/Tabs/Registers.php:256
+#: src/Admin/Tabs/Registers.php:258
+#: src/Admin/Tabs/Registers.php:273
+msgid "X report"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:241
+msgid "The report is empty."
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:254
+msgid "Register activity"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:260
+msgid "Interim report for the open shift — not a fiscal document and it does not close the shift."
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:263
+#: src/Admin/Tabs/Registers.php:278
+msgid "Loading…"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:264
+msgid "Could not load the shift journal from the register. Try refreshing in a minute."
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:265
+msgid "No shifts yet."
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:266
+msgid "Opened"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:268
+msgid "View"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:269
+#: src/Admin/Tabs/Registers.php:296
+msgid "Sales"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:271
+msgid "Shift"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:291
+msgid "Daily totals"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:293
+msgid "No receipts on this register in the last 30 days."
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:296
+msgid "Day"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:296
+msgid "Receipts (sales / refunds)"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:331
+msgid "Update from tax cabinet"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:343
+msgid "In your tax cabinet"
+msgstr ""
+
+#. translators: %s: date.
+#: src/Admin/Tabs/Registers.php:345
+msgid "Synced %s"
+msgstr ""
+
+#. translators: %s: date.
+#: src/Admin/Tabs/Registers.php:345
+msgid "never"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:358
+msgid "Connect a key and update from the tax cabinet to see your registers."
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:359
+msgid "Created in MasterKasa"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:372
+msgid "Registers you create here will appear in this list."
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:373
+msgid "Trade points"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:375
+msgid "Create a place of business"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:376
+msgid "Declare a cashier or seal"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:397
+msgid "Revoke a cashier"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:400
+#: src/Admin/Tabs/Registers.php:660
+msgid "No place of business yet. Create one — a register cannot be set up without it."
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:402
+#: src/Admin/Tabs/Registers.php:440
+#: src/Admin/Tabs/Registers.php:539
+#: src/Admin/Tabs/Registers.php:663
+msgid "Trade point"
+msgstr ""
+
+#. translators: %s: trade point name.
+#: src/Admin/Tabs/Registers.php:407
+msgid "Close «%s»?"
+msgstr ""
+
+#. translators: %s: trade point name.
+#: src/Admin/Tabs/Registers.php:407
+msgid "Submits a 20-ОПП closing notice for «%s». All its registers must be closed first."
+msgstr ""
+
+#. translators: %s: trade point name.
+#: src/Admin/Tabs/Registers.php:407
+msgid "A 20-ОПП notice closes the place of business. It can't be reopened — a new notice creates a new one. All its registers must be closed first."
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:410
+msgid "Close trade point"
+msgstr ""
+
+#. translators: %s: fiscal number.
+#: src/Admin/Tabs/Registers.php:460
+msgid "Close register %s?"
+msgstr ""
+
+#. translators: %s: fiscal number.
+#: src/Admin/Tabs/Registers.php:460
+msgid "MasterKasa submits a 1-ПРРО cancellation to the tax office, signed with your key. Issued receipts stay valid. The test register takes over."
+msgstr ""
+
+#. translators: %s: fiscal number.
+#: src/Admin/Tabs/Registers.php:460
+msgid "A 1-ПРРО application cancels the register. Receipts already issued stay valid, but this register will never issue another one. Cancelling can't be undone."
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:463
+msgid "Close register"
+msgstr ""
+
+#. translators: %s: fiscal number.
+#: src/Admin/Tabs/Registers.php:486
+msgid "Signer of register %s"
+msgstr ""
+
+#. translators: %s: fiscal number.
+#: src/Admin/Tabs/Registers.php:486
+msgid "Connect register %s"
+msgstr ""
+
+#. translators: %s: fiscal number.
+#: src/Admin/Tabs/Registers.php:487
+#: src/Admin/Tabs/Registers.php:499
+msgid "Change signer"
+msgstr ""
+
+#. translators: %s: fiscal number.
+#: src/Admin/Tabs/Registers.php:487
+#: src/Admin/Tabs/Registers.php:499
+msgid "Connect"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:491
+msgid "Signing key"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:495
+msgid "Pick the key this register will sign receipts with. The certificate must be in the tax registry (5-ПРРО), otherwise the tax service denies access. Tax groups stay as they are."
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:497
+msgid "Tax group"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:497
+msgid "Not a VAT payer"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:497
+msgid "VAT payer (20%)"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:514
+msgid "Your filings"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:532
+msgid "New fiscal register"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:536
+msgid "MasterKasa files the tax forms for you and signs them with your DepositSign key. Your key is your consent — no codes, no extra signatures."
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:541
+msgid "Cashier or seal"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:564
+msgid "Key notice (J1391105)"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:564
+msgid "A new key must be in the tax office register before any form is accepted. Submit this once per key."
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:590
+msgid "A 20-ОПП notice registers the place of business. Registers can only be created at a registered place of business."
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:591
+msgid "A 1-ПРРО application registers the register with the tax service and gives it a fiscal number."
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:592
+msgid "A 5-ПРРО application declares who signs receipts on this register: a cashier or the company seal."
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:597
+msgid "A 5-ПРРО application revokes the signer. The register stops issuing receipts until a new signer is declared."
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:610
+msgid "Sign with key"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:614
+msgid "Trade point (20-ОПП)"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:615
+msgid "Name"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:615
+msgid "Printed on receipts, e.g. «Online store example.ua»"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:619
+msgid "Object type"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:621
+msgid "Shop (321)"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:622
+msgid "Office (378)"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:623
+msgid "Warehouse (468)"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:629
+msgid "Street"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:629
+msgid "With its type, e.g. «вул. Хрещатик»"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:631
+msgid "Building"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:631
+msgid "Apartment / office"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:635
+msgid "Object state"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:637
+msgid "In operation"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:638
+msgid "Leased"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:644
+msgid "Right of use"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:646
+msgid "Ownership"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:647
+msgid "Lease"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:652
+msgid "Register (1-ПРРО)"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:664
+msgid "Register name"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:664
+msgid "Optional. Default: MasterKassa"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:666
+msgid "Cashier or electronic seal (5-ПРРО)"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:666
+msgid "A personal key registers a cashier; an electronic seal needs no cashier — it signs for the business."
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:667
+msgid "Key to register"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:671
+msgid "Cashier"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:672
+msgid "Senior cashier"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:673
+msgid "Revoke (stop working)"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:676
+msgid "If an electronic seal is selected, it signs on behalf of the company, so no cashier is needed. MasterKit Kasa fills in the company name and tax number itself."
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:679
+msgid "Submit to the tax office"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:709
+msgid "region"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:710
+#: src/Admin/Tabs/Registers.php:713
+msgid "city"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:711
+msgid "district"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:712
+msgid "community"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:714
+msgid "town"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:715
+msgid "village"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:716
+msgid "settlement"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:717
+msgid "city district"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:720
+msgid "Searching…"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:721
+msgid "Nothing found. Check the spelling or enter the code manually."
+msgstr ""
+
+#. translators: %s: KATOTTG code.
+#: src/Admin/Tabs/Registers.php:723
+msgid "KATOTTG code: %s"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:727
+msgid "Settlement"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:727
+msgid "Kyiv"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:727
+msgid "Start typing the name — we will fill in the KATOTTG code for the tax form."
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:729
+msgid "KATOTTG code"
+msgstr ""
+
+#: src/Admin/Tabs/Registers.php:729
+msgid "UA followed by 17 digits — the code of your settlement."
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:33
+msgid "VAT 20%"
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:34
+msgid "No VAT"
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:35
+msgid "VAT 20% + excise 5%"
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:36
+msgid "VAT 7%"
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:37
+msgid "VAT 0%"
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:38
+msgid "No VAT + excise 5%"
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:39
+msgid "Not subject to VAT"
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:40
+msgid "VAT 14%"
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:57
+msgid "Change the register's groups"
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:57
+msgid "Groups change in the register itself and apply to new receipts; refunds of older receipts follow those receipts' groups. A non-VAT payer needs only «No VAT»."
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:59
+msgid "The shift is open: register groups change only between shifts. Close the shift — the Z-report goes to the tax office, the next receipt opens a new one."
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:73
+msgid "Change the register's tax groups?"
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:73
+msgid "The register will get the chosen groups. New receipts will use them."
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:75
+msgid "Keep:"
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:79
+msgid "Add:"
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:84
+msgid "Apply to register"
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:96
+msgid "Access for MasterKit bookkeeping"
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:96
+msgid "A read-only token for MasterKit · Облік ФОП: it sees your registers, receipts, shifts and Z-reports, and cannot issue or change anything."
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:98
+msgid "Available once the store is connected to MasterKit Kasa — finish the setup first."
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:103
+msgid "Token for bookkeeping"
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:103
+msgid "Shown only once: MasterKasa deletes it after this page. Copy it now — if it is lost, generate a new one."
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:104
+msgid "Token"
+msgstr ""
+
+#. translators: %s: date.
+#: src/Admin/Tabs/RegisterSettings.php:107
+msgid "Valid until %s."
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:109
+msgid "Paste it yourself into your own bookkeeping account: MasterKit · Облік ФОП → Settings → PRRO and receipts → MasterKasa provider → key field."
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:110
+msgid "Could not copy automatically — select the token and copy it by hand."
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:113
+msgid "No token has been generated yet."
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:114
+msgid "Generate token for receipts and Z-reports"
+msgstr ""
+
+#. translators: %s: date.
+#: src/Admin/Tabs/RegisterSettings.php:120
+msgid "The token expires on %s. Generate a new one and paste it into your bookkeeping, otherwise new receipts will stop arriving."
+msgstr ""
+
+#. translators: %s: date.
+#: src/Admin/Tabs/RegisterSettings.php:123
+msgid "The token expired on %s. Bookkeeping no longer receives receipts — generate a new one."
+msgstr ""
+
+#. translators: 1: issue date, 2: expiry date.
+#: src/Admin/Tabs/RegisterSettings.php:126
+msgid "Token issued %1$s, valid until %2$s."
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:127
+msgid "Generate again"
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:127
+msgid "Generate a new token?"
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:127
+msgid "The current token will stop working right away. Paste the new one into your bookkeeping, otherwise receipts will stop arriving."
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:128
+msgid "Revoke access"
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:128
+msgid "Revoke bookkeeping access?"
+msgstr ""
+
+#: src/Admin/Tabs/RegisterSettings.php:128
+msgid "The token will stop working right away and bookkeeping will no longer see receipts and Z-reports. You can generate a new one at any time."
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:46
+msgid "Card"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:47
+msgid "Cash"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:48
+msgid "Other cashless (named)"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:49
+msgid "Gift certificate"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:50
+msgid "Transfer from a bank account"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:61
+msgid "Online (internet acquiring)"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:62
+msgid "POS terminal"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:73
+msgid "when the order is paid"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:74
+msgid "when the order is completed"
+msgstr ""
+
+#. translators: %s: list of payment method IDs.
+#: src/Admin/Tabs/Settings.php:120
+msgid "New payment methods: %s. Receipts are not created for them until you switch them on."
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:121
+msgid "Saving the settings marks all listed methods as reviewed."
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:148
+msgid "Save settings"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:164
+msgid "Payment methods"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:165
+msgid "Choose which payment methods get a fiscal receipt and how the payment is printed. New methods appear switched off."
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:168
+msgid "No payment methods are installed in WooCommerce."
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:172
+msgid "Payment method"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:172
+#: src/Privacy.php:105
+msgid "Receipt"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:172
+msgid "Payment kind on receipt"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:172
+msgid "Details"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:172
+#: src/Admin/Tabs/Settings.php:197
+#: src/Admin/Tabs/Settings.php:410
+msgid "Money received"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:183
+msgid "New"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:187
+msgid "Not installed in WooCommerce now: the setting applies to earlier orders with this method."
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:190
+#: src/Admin/Tabs/Settings.php:406
+msgid "Create a receipt"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:191
+#: src/Admin/Tabs/Settings.php:407
+msgid "On the receipt as"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:204
+msgid "“Money received” tells when the receipt is due. Cash on delivery is paid when the parcel is handed over, so for it choose “when the order is completed”: WooCommerce marks such orders as paid already at “Processing”."
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:215
+msgid "When to create receipts"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:216
+msgid "By hand from the order or the order list, or automatically as soon as an order is paid or completed."
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:220
+msgid "Automatic mode needs a store in hryvnias or conversion at the NBU rate (Receipt options below)."
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:223
+msgid "Trigger"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:225
+msgid "Order is paid"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:226
+msgid "Order is completed"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:227
+msgid "Paid or completed — whichever comes first"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:232
+msgid "A receipt is only created for money received: a completed but unpaid order waits. The trigger applies in automatic mode."
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:249
+#: src/Admin/Tabs/Settings.php:408
+#: src/Product/Fields.php:417
+msgid "Name on the receipt"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:249
+msgid "Name on the receipt, printed in capitals, e.g. ПЛАТІЖ NOVAPAY."
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:251
+#: src/Admin/Tabs/Settings.php:409
+msgid "Card payment"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:257
+msgid "A POS terminal receipt needs the acquirer, terminal ID, card mask, payment system and authorization code."
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:261
+msgid "Tax service: handing goods over against a certificate is a settlement operation — it needs a receipt with the goods and the «gift certificate» payment form. The sale of the certificate itself has its own receipt."
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:275
+msgid "Tax groups"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:276
+msgid "Match WooCommerce tax rates to the tax groups of the active register. A VAT payer needs a group letter on every line."
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:279
+msgid "Choose an active register first."
+msgstr ""
+
+#. translators: %s: register name.
+#: src/Admin/Tabs/Settings.php:284
+msgid "Groups of register «%s»"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:286
+msgid "Kasa has not reported this register's tax groups yet — they arrive with the next register state update. Until then no receipts are created on it."
+msgstr ""
+
+#. translators: %s: tax group letter.
+#: src/Admin/Tabs/Settings.php:298
+msgid "Letter «%s» is not among the register's groups: receipts with it are not created. Pick a group for «No tax» above or change the register's groups."
+msgstr ""
+
+#. translators: %s: tax group label.
+#: src/Admin/Tabs/Settings.php:302
+msgid "One group — every receipt line and shipping use it: %s."
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:309
+#: src/Admin/Tabs/Settings.php:384
+msgid "Automatic"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:326
+msgid "No tax"
+msgstr ""
+
+#. translators: %s: tax rate, percent.
+#: src/Admin/Tabs/Settings.php:329
+msgid "Rate %s%%"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:339
+msgid "Receipt options"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:340
+msgid "What the receipt says for shipping and how the customer gets it."
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:341
+msgid "Shipping line name"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:341
+msgid "Empty — «Доставка». The shipping method name is added in brackets when it differs."
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:342
+msgid "Email the receipt to the customer"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:342
+msgid "The billing email and first name of the order go to Kasa with the receipt; Kasa sends the letter. While no email channel is set up in Kasa, the receipt is still issued and stays available by its public link."
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:343
+msgid "Receipt link for the customer"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:343
+msgid "In WooCommerce emails “Processing order” and “Completed order”"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:343
+msgid "On the order page in “My account”"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:343
+msgid "The customer sees the link to the issued fiscal receipt and “Check in the tax service”. Test receipts are not shown."
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:344
+msgid "Orders in another currency"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:344
+msgid "Fiscalize orders in another currency in hryvnias at the NBU rate"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:344
+msgid "A fiscal receipt is always in hryvnias. The amounts are converted at the official rate of the National Bank of Ukraine for the day the receipt is issued (Kyiv time); the rate is requested from bank.gov.ua once per currency and day. Off — such orders are skipped as “Not in hryvnias”."
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:354
+msgid "Product details on the receipt"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:355
+msgid "Printed only when filled in on the product. Turn off what the customer does not need — the tape is narrow."
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:357
+msgid "SKU"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:357
+msgid "Your own product code from the product or variation."
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:358
+msgid "Product code (variation ID)"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:358
+msgid "Used when the SKU is empty: the variation ID, or the product ID for a simple product."
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:359
+msgid "The «GTIN, UPC, EAN or ISBN» field of the product or variation, 6–14 digits."
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:360
+#: src/Product/Fields.php:398
+msgid "UKTZED code"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:360
+msgid "Required for excisable goods — without it the receipt is rejected."
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:367
+msgid "Where the UKTZED code comes from"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:368
+msgid "The code lives on the product: the «Receipt (MasterKasa)» tab of the product data and each variation (an empty variation field takes the product value), quick and bulk edit in the product list, and CSV export and import. Excisable goods need all 10 digits; others may use 4, 6 or 8."
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:369
+msgid "Bulk edit"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:370
+#: src/Product/Fields.php:104
+msgid "Download UKTZED codes (CSV)"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:371
+msgid "Different codes for many products: download the CSV, fill in the code column in a spreadsheet and upload the file in Products → Import with “Update existing products” on. Variations are separate rows. If the spreadsheet drops a leading zero, MasterKasa puts it back."
+msgstr ""
+
+#. translators: %s: list of payment method IDs.
+#: src/Admin/Tabs/Settings.php:433
+msgid "New methods found: %s"
+msgstr ""
+
+#. translators: %s: changed fields.
+#: src/Admin/Tabs/Settings.php:436
+msgid "Tax groups: %s"
+msgstr ""
+
+#. translators: 1: payment method ID, 2: changed fields.
+#: src/Admin/Tabs/Settings.php:439
+msgid "%1$s: %2$s"
+msgstr ""
+
+#. translators: %s: user display name.
+#: src/Admin/Tabs/Settings.php:444
+msgid "by %s"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:466
+msgid "Change log"
+msgstr ""
+
+#: src/Admin/Tabs/Settings.php:468
+msgid "No changes yet."
+msgstr ""
+
+#. translators: 1: range of receipts, 2: price.
+#: src/Billing/Banners.php:57
+#: src/Billing/Module.php:162
+#: src/Billing/Module.php:217
+#: src/Billing/Module.php:235
+#: src/Billing/Module.php:242
+msgid "Open Balance"
+msgstr ""
+
+#: src/Billing/Banners.php:63
+#: src/Billing/Tab.php:240
+msgid "Top-ups and new registers are unavailable until the offer is accepted."
+msgstr ""
+
+#. translators: 1: balance, 2: warning threshold.
+#: src/Billing/Banners.php:70
+msgid "The Kasa balance is low: %1$s UAH (warning threshold %2$s UAH). Top it up so receipts keep going."
+msgstr ""
+
+#: src/Billing/Module.php:67
+#: src/Billing/Module.php:71
+#: src/Billing/Module.php:153
+#: src/Billing/Tab.php:182
+msgid "Balance"
+msgstr ""
+
+#: src/Billing/Module.php:141
+#: src/Billing/Tab.php:197
+msgid "The period starts with the first payment or the first fiscal receipt."
+msgstr ""
+
+#. translators: %d: days until the period ends.
+#: src/Billing/Module.php:145
+msgid "in %d day"
+msgid_plural "in %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: price of the next receipt.
+#: src/Billing/Module.php:148
+msgid "next receipt costs %s"
+msgstr ""
+
+#: src/Billing/Module.php:151
+#: src/Billing/Tab.php:185
+msgid "Receipts this period"
+msgstr ""
+
+#: src/Billing/Module.php:152
+#: src/Billing/Tab.php:186
+msgid "Charged this period"
+msgstr ""
+
+#: src/Billing/Module.php:154
+msgid "Period ends"
+msgstr ""
+
+#. translators: 1: range of receipts, 2: price.
+#: src/Billing/Module.php:162
+msgid "Price scale — you are here: %1$s, %2$s."
+msgstr ""
+
+#: src/Billing/Module.php:205
+msgid "Top up the Kasa balance"
+msgstr ""
+
+#: src/Billing/Module.php:205
+msgid "Fiscal receipts are paid from the prepaid Kasa balance under its public offer. Create an invoice and pay it from your bank."
+msgstr ""
+
+#: src/Billing/Module.php:229
+msgid "Balance and price"
+msgstr ""
+
+#: src/Billing/Module.php:232
+msgid "How are fiscal receipts paid for?"
+msgstr ""
+
+#: src/Billing/Module.php:234
+msgid "From the prepaid balance of MasterKit Kasa under its public offer: each sale or return on a fiscal register is charged by the price scale of the period. The test register is free; the plugin itself is free."
+msgstr ""
+
+#: src/Billing/Module.php:239
+msgid "How do I top up the balance?"
+msgstr ""
+
+#: src/Billing/Module.php:241
+msgid "Balance tab → Create invoice. Pay it by the details or the QR code in your banking app. The money arrives on the balance after Kasa records the payment; receipts that waited for it go out by themselves."
+msgstr ""
+
+#. translators: 1: first receipt of the range, 2: last receipt of the range.
+#: src/Billing/Tab.php:63
+msgid "%1$s–%2$s"
+msgstr ""
+
+#. translators: %s: first receipt of the open range.
+#: src/Billing/Tab.php:65
+msgid "%s+"
+msgstr ""
+
+#: src/Billing/Tab.php:68
+msgid "included"
+msgstr ""
+
+#. translators: %s: price of the whole range.
+#: src/Billing/Tab.php:75
+msgid "%s once, covers the range"
+msgstr ""
+
+#. translators: %s: price per receipt.
+#: src/Billing/Tab.php:77
+msgid "%s per receipt"
+msgstr ""
+
+#: src/Billing/Tab.php:89
+msgid "sale"
+msgstr ""
+
+#: src/Billing/Tab.php:90
+msgid "return"
+msgstr ""
+
+#: src/Billing/Tab.php:91
+msgid "cancellation"
+msgstr ""
+
+#: src/Billing/Tab.php:96
+msgid "Top-up"
+msgstr ""
+
+#. translators: 1: operation (sale, return), 2: number of the operation in the period.
+#: src/Billing/Tab.php:99
+msgid "Charge: %1$s, operation %2$d of the period"
+msgstr ""
+
+#. translators: 1: operation (sale, return), 2: number of the operation in the period.
+#: src/Billing/Tab.php:99
+msgid "Charge"
+msgstr ""
+
+#: src/Billing/Tab.php:101
+msgid "Refund for an operation without a receipt"
+msgstr ""
+
+#: src/Billing/Tab.php:103
+msgid "Payout of the balance"
+msgstr ""
+
+#: src/Billing/Tab.php:119
+msgid "Invoices are temporarily unavailable: Kasa has not confirmed the payee details yet. Try again later."
+msgstr ""
+
+#: src/Billing/Tab.php:121
+msgid "Kasa issues invoices only after the new version of the public offer is accepted. Accept it on the Overview or Connection tab."
+msgstr ""
+
+#: src/Billing/Tab.php:123
+msgid "Kasa does not issue prepayment invoices for this organization."
+msgstr ""
+
+#: src/Billing/Tab.php:125
+msgid "The payment QR code is unavailable for this invoice. Pay by the details above."
+msgstr ""
+
+#: src/Billing/Tab.php:127
+msgid "Check the amount: a number greater than zero with up to two decimals, at most 100000.00 for the threshold."
+msgstr ""
+
+#: src/Billing/Tab.php:129
+msgid "The invoice is already being created. Wait a few seconds and refresh the page."
+msgstr ""
+
+#: src/Billing/Tab.php:140
+msgid "Kasa balance"
+msgstr ""
+
+#: src/Billing/Tab.php:141
+msgid "You pay only for fiscal receipts — sales and returns on a fiscal register. The test register is free."
+msgstr ""
+
+#: src/Billing/Tab.php:141
+msgid "Receipts are paid from the prepaid balance of MasterKit Kasa under its public offer; the plugin itself is free."
+msgstr ""
+
+#: src/Billing/Tab.php:143
+msgid "Connect the site to Kasa to see the balance."
+msgstr ""
+
+#. translators: %s: date and time.
+#: src/Billing/Tab.php:151
+msgid "Updated from Kasa: %s"
+msgstr ""
+
+#: src/Billing/Tab.php:154
+msgid "Refresh"
+msgstr ""
+
+#. translators: %s: error code from Kasa.
+#: src/Billing/Tab.php:157
+msgid "The last update from Kasa failed (%s). The data below may be out of date."
+msgstr ""
+
+#: src/Billing/Tab.php:160
+msgid "The balance has not been loaded from Kasa yet. Click “Refresh”."
+msgstr ""
+
+#. translators: %s: currency.
+#: src/Billing/Tab.php:184
+msgid "Next receipt"
+msgstr ""
+
+#. translators: %s: date.
+#: src/Billing/Tab.php:195
+msgid "The period ends on %s."
+msgstr ""
+
+#. translators: %d: days.
+#: src/Billing/Tab.php:202
+msgid "At the pace of the last 30 days the balance lasts about %d day."
+msgid_plural "At the pace of the last 30 days the balance lasts about %d days."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Billing/Tab.php:219
+msgid "Price scale"
+msgstr ""
+
+#: src/Billing/Tab.php:222
+msgid "You are here"
+msgstr ""
+
+#: src/Billing/Tab.php:226
+msgid "Prices include VAT."
+msgstr ""
+
+#: src/Billing/Tab.php:238
+msgid "Invoices"
+msgstr ""
+
+#: src/Billing/Tab.php:242
+msgid "Kasa issues an invoice with the payee details; pay it from your bank. The money arrives on the balance after Kasa records the payment."
+msgstr ""
+
+#: src/Billing/Tab.php:245
+msgid "Amount, UAH"
+msgstr ""
+
+#: src/Billing/Tab.php:246
+msgid "Create invoice"
+msgstr ""
+
+#: src/Billing/Tab.php:250
+msgid "No invoices yet."
+msgstr ""
+
+#: src/Billing/Tab.php:263
+msgid "Awaiting payment"
+msgstr ""
+
+#: src/Billing/Tab.php:264
+msgid "Paid"
+msgstr ""
+
+#: src/Billing/Tab.php:265
+msgid "Cancelled"
+msgstr ""
+
+#: src/Billing/Tab.php:270
+msgid "Invoice"
+msgstr ""
+
+#: src/Billing/Tab.php:270
+#: src/Billing/Tab.php:316
+#: src/Billing/Tab.php:342
+msgid "Amount"
+msgstr ""
+
+#: src/Billing/Tab.php:270
+msgid "Pay by"
+msgstr ""
+
+#. translators: %s: invoice number.
+#: src/Billing/Tab.php:289
+msgid "Invoice %s"
+msgstr ""
+
+#: src/Billing/Tab.php:292
+msgid "Copy payment details"
+msgstr ""
+
+#: src/Billing/Tab.php:294
+msgid "Show payment details"
+msgstr ""
+
+#: src/Billing/Tab.php:298
+msgid "Payment QR code (NBU)"
+msgstr ""
+
+#: src/Billing/Tab.php:298
+msgid "Scan in your banking app to pay."
+msgstr ""
+
+#: src/Billing/Tab.php:310
+msgid "Payments and charges"
+msgstr ""
+
+#: src/Billing/Tab.php:313
+msgid "No payments or charges yet."
+msgstr ""
+
+#: src/Billing/Tab.php:316
+msgid "Operation"
+msgstr ""
+
+#: src/Billing/Tab.php:316
+msgid "Balance after"
+msgstr ""
+
+#: src/Billing/Tab.php:331
+msgid "Previous periods"
+msgstr ""
+
+#: src/Billing/Tab.php:339
+msgid "Your billing history will appear here."
+msgstr ""
+
+#: src/Billing/Tab.php:359
+msgid "Low balance warning"
+msgstr ""
+
+#: src/Billing/Tab.php:359
+msgid "When the balance drops below the threshold, Kasa emails the owner and MasterKasa shows a notice. 0.00 turns the warning off."
+msgstr ""
+
+#: src/Billing/Tab.php:362
+msgid "Threshold, UAH"
+msgstr ""
+
+#: src/Billing/Tab.php:363
+msgid "Save"
+msgstr ""
+
+#: src/Billing/Tab.php:375
+msgid "The balance is updated from Kasa."
+msgstr ""
+
+#: src/Billing/Tab.php:392
+msgid "Enter an amount greater than zero, for example 500 or 500.00."
+msgstr ""
+
+#. translators: %s: invoice number.
+#: src/Billing/Tab.php:406
+msgid "Invoice %s is created. Pay it by the details below."
+msgstr ""
+
+#. translators: %s: invoice number.
+#: src/Billing/Tab.php:406
+msgid "Invoice %s was already created by this request."
+msgstr ""
+
+#: src/Billing/Tab.php:444
+msgid "The threshold is a sum from 0.00 to 100000.00."
+msgstr ""
+
+#: src/Billing/Tab.php:452
+msgid "The low balance threshold is saved in Kasa."
+msgstr ""
+
+#: src/Health.php:146
+#: src/Health.php:250
+msgid "MasterKasa is not connected"
+msgstr ""
+
+#: src/Health.php:146
+#: src/Health.php:250
+msgid "Nothing to check before connecting to Kasa."
+msgstr ""
+
+#: src/Health.php:151
+msgid "Kasa is not reachable from this site"
+msgstr ""
+
+#: src/Health.php:155
+msgid "MasterKasa does not use its Kasa key now"
+msgstr ""
+
+#: src/Health.php:161
+msgid "Kasa temporarily limits requests from this server"
+msgstr ""
+
+#: src/Health.php:163
+msgid "Kasa refused the key of this site"
+msgstr ""
+
+#: src/Health.php:165
+msgid "MasterKasa is connected to Kasa"
+msgstr ""
+
+#: src/Health.php:165
+msgid "Kasa answers and accepts the access key of this site."
+msgstr ""
+
+#. translators: %d: number of overdue background tasks.
+#: src/Health.php:180
+msgid "MasterKasa has %d background tasks that should have run more than 15 minutes ago. Receipts and setup run in these tasks."
+msgstr ""
+
+#: src/Health.php:185
+msgid "WP-Cron is disabled on this site (DISABLE_WP_CRON). Ask the hosting provider or the site administrator to run wp-cron.php from the system cron every minute."
+msgstr ""
+
+#: src/Health.php:187
+msgid "MasterKasa background tasks are late"
+msgstr ""
+
+#: src/Health.php:189
+msgid "MasterKasa background tasks run on time"
+msgstr ""
+
+#: src/Health.php:189
+msgid "No overdue MasterKasa tasks in Action Scheduler."
+msgstr ""
+
+#: src/Health.php:200
+msgid "MasterKasa cannot read its Kasa keys"
+msgstr ""
+
+#: src/Health.php:200
+msgid "The keys were encrypted with other WordPress security keys (AUTH_KEY, SECURE_AUTH_KEY), probably changed since. Connect to Kasa again."
+msgstr ""
+
+#: src/Health.php:203
+msgid "MasterKasa has its own encryption key"
+msgstr ""
+
+#: src/Health.php:203
+msgid "The MASTERKASA_KEY constant is defined: changing WordPress security keys does not affect the Kasa keys."
+msgstr ""
+
+#: src/Health.php:205
+msgid "MasterKasa encrypts the Kasa access keys with a key derived from AUTH_KEY and SECURE_AUTH_KEY. If those are changed, the stored keys become unreadable and the site has to be connected to Kasa again."
+msgstr ""
+
+#: src/Health.php:206
+msgid "To avoid this, ask the site administrator to add a separate key to wp-config.php, with a random value of at least 32 characters:"
+msgstr ""
+
+#: src/Health.php:208
+msgid "After adding the constant, connect to Kasa again: keys saved before are encrypted with the old key."
+msgstr ""
+
+#: src/Health.php:209
+msgid "MasterKasa uses the WordPress security keys for encryption"
+msgstr ""
+
+#: src/Health.php:221
+msgid "Kasa notifies this site about receipts"
+msgstr ""
+
+#: src/Health.php:221
+msgid "The Kasa webhook is registered."
+msgstr ""
+
+#: src/Health.php:225
+msgid "The site can receive Kasa notifications"
+msgstr ""
+
+#: src/Health.php:225
+msgid "The site address is public https. The webhook is registered after connecting to Kasa."
+msgstr ""
+
+#: src/Health.php:227
+msgid "MasterKasa checks receipts by polling"
+msgstr ""
+
+#: src/Health.php:238
+msgid "The site address is not https, so Kasa cannot send notifications. Receipts work: the plugin asks Kasa for their status itself."
+msgstr ""
+
+#: src/Health.php:239
+msgid "The site is not reachable from the internet (local or private address), so Kasa cannot send notifications. Receipts work: the plugin asks Kasa for their status itself."
+msgstr ""
+
+#: src/Health.php:254
+msgid "The site address differs from the one connected to Kasa"
+msgstr ""
+
+#: src/Health.php:256
+msgid "The site address matches the Kasa connection"
+msgstr ""
+
+#: src/Health.php:256
+msgid "Receipts are issued only from the address that was connected to Kasa."
+msgstr ""
+
+#. translators: %d: days until the Kasa access key expires.
+#: src/Health.php:271
+msgid "The Kasa access key of this site expires soon"
+msgstr ""
+
+#. translators: %d: days until the Kasa access key expires.
+#: src/Health.php:271
+msgid "Days left: %d. Update the access key on the Connection tab."
+msgstr ""
+
+#: src/Health.php:274
+msgid "Register keys expire soon"
+msgstr ""
+
+#: src/Health.php:274
+msgid "Some register keys expire within 30 days. Connect to Kasa again to issue new keys."
+msgstr ""
+
+#: src/Health.php:276
+msgid "MasterKasa keys are valid"
+msgstr ""
+
+#: src/Health.php:276
+msgid "The access key and register keys are valid for more than 30 days."
+msgstr ""
+
+#: src/Health.php:291
+msgid "Version"
+msgstr ""
+
+#: src/Health.php:295
+msgid "Kasa organization ID"
+msgstr ""
+
+#: src/Health.php:299
+msgid "Connection state"
+msgstr ""
+
+#: src/Health.php:307
+msgid "Kasa webhook"
+msgstr ""
+
+#: src/Health.php:308
+msgid "registered"
+msgstr ""
+
+#: src/Health.php:308
+msgid "polling"
+msgstr ""
+
+#: src/Health.php:311
+msgid "Kasa address"
+msgstr ""
+
+#: src/Health.php:315
+msgid "MASTERKASA_KEY defined"
+msgstr ""
+
+#: src/Health.php:319
+msgid "Database schema"
+msgstr ""
+
+#: src/Kep/Confirm.php:187
+msgid "Kasa saved the signing key details."
+msgstr ""
+
+#: src/Keys/Credentials.php:285
+msgid "Key connected"
+msgstr ""
+
+#: src/Keys/Credentials.php:285
+msgid "Token replaced"
+msgstr ""
+
+#: src/Lifecycle.php:75
+msgid "The site is disconnected from Kasa. Its access keys are revoked; receipts and their history stay on this site."
+msgstr ""
+
+#: src/Lifecycle.php:86
+msgid "Kasa keys are removed from this copy of the site. The original site keeps working. Connect this copy to Kasa separately if needed."
+msgstr ""
+
+#: src/Lifecycle.php:134
+msgid "Kasa now knows the new address of this site. Receipts continue."
+msgstr ""
+
+#: src/Lifecycle.php:216
+msgid "The access key is updated."
+msgstr ""
+
+#: src/Lifecycle.php:228
+msgid "The new access key works. Confirm revoking the old key on the Kasa page."
+msgstr ""
+
+#: src/Lifecycle.php:256
+msgid "The access key is updated and the old key is revoked."
+msgstr ""
+
+#: src/Lifecycle.php:271
+msgid "The register key is issued."
+msgstr ""
+
+#: src/Plugin.php:122
+msgid "This store issues Ukrainian fiscal receipts through the MasterKit Kasa service (kasa-api.masterkit.ua). For each receipt the store sends Kasa the order number, the items, quantities, prices, discounts, taxes and the payment method. The tax service receives the fiscal receipt; it contains no customer name or address."
+msgstr ""
+
+#: src/Plugin.php:123
+msgid "If the store emails receipts, the billing email address and first name of the order are also sent to Kasa so that Kasa can send the receipt to the customer."
+msgstr ""
+
+#: src/Plugin.php:124
+msgid "Fiscal receipts are accounting documents and are kept as required by the Tax Code of Ukraine."
+msgstr ""
+
+#. translators: %s: comma-separated table names.
+#: src/Plugin.php:176
+msgid "MasterKasa could not create database tables: %s. Settings and receipts that use them do not work. MasterKasa tries again every 5 minutes; if this stays, send this message to the site administrator or the host."
+msgstr ""
+
+#. translators: %s: database error text.
+#: src/Plugin.php:181
+msgid "Database error: %s"
+msgstr ""
+
+#: src/Plugin.php:197
+msgid "MasterKasa requires WooCommerce to be installed and active."
+msgstr ""
+
+#: src/Privacy.php:44
+#: src/Privacy.php:58
+msgid "MasterKasa fiscal receipts"
+msgstr ""
+
+#: src/Privacy.php:138
+msgid "MasterKasa: fiscal receipts"
+msgstr ""
+
+#: src/Privacy.php:224
+msgid "MasterKasa: fiscal receipts are kept as accounting documents for the period set by the Tax Code of Ukraine (art. 44). The customer name and email are removed from them."
+msgstr ""
+
+#: src/Product/Fields.php:296
+msgid "Alcoholic beverages"
+msgstr ""
+
+#: src/Product/Fields.php:297
+msgid "Tobacco products"
+msgstr ""
+
+#: src/Product/Fields.php:298
+msgid "Fuel"
+msgstr ""
+
+#: src/Product/Fields.php:299
+msgid "Other excisable goods"
+msgstr ""
+
+#: src/Product/Fields.php:378
+msgid "Receipt (MasterKasa)"
+msgstr ""
+
+#: src/Product/Fields.php:401
+msgid "Product subcategory code by UKTZED: 4, 6, 8 or 10 digits. Excisable goods need all 10 digits."
+msgstr ""
+
+#: src/Product/Fields.php:407
+msgid "Excisable goods kind"
+msgstr ""
+
+#: src/Product/Fields.php:409
+#: src/Product/Fields.php:597
+#: src/Product/Fields.php:612
+msgid "Not excisable"
+msgstr ""
+
+#: src/Product/Fields.php:411
+msgid "Only for excisable goods: alcohol, tobacco, fuel. For alcohol, excise stamps are entered for each receipt."
+msgstr ""
+
+#: src/Product/Fields.php:420
+msgid "Leave empty to print the product name (with its Ukrainian translation, if WPML or Polylang has one). Up to 256 characters."
+msgstr ""
+
+#. translators: %s: product or variation name.
+#: src/Product/Fields.php:442
+msgid "MasterKasa: the UKTZED code of «%s» is not saved — it must have 4, 6, 8 or 10 digits."
+msgstr ""
+
+#. translators: %s: value inherited from the product.
+#: src/Product/Fields.php:509
+msgid "From the product: %s"
+msgstr ""
+
+#. translators: %s: value inherited from the product.
+#: src/Product/Fields.php:509
+msgid "From the product: empty"
+msgstr ""
+
+#: src/Product/Fields.php:518
+msgid "UKTZED code (MasterKasa)"
+msgstr ""
+
+#: src/Product/Fields.php:528
+msgid "Excisable goods kind (MasterKasa)"
+msgstr ""
+
+#. translators: %s: kind inherited from the product.
+#: src/Product/Fields.php:531
+msgid "As the product: %s"
+msgstr ""
+
+#. translators: %s: kind inherited from the product.
+#: src/Product/Fields.php:531
+msgid "not excisable"
+msgstr ""
+
+#: src/Product/Fields.php:539
+msgid "Name on the receipt (MasterKasa)"
+msgstr ""
+
+#: src/Product/Fields.php:597
+#: src/Product/Fields.php:612
+msgid "Excise"
+msgstr ""
+
+#: src/Product/Fields.php:611
+#: src/Product/Fields.php:612
+msgid "— No change —"
+msgstr ""
+
+#: src/Product/Fields.php:688
+msgid "MasterKasa: UKTZED code"
+msgstr ""
+
+#: src/Product/Fields.php:689
+msgid "MasterKasa: excisable goods kind"
+msgstr ""
+
+#: src/Product/Fields.php:690
+msgid "MasterKasa: name on the receipt"
+msgstr ""
+
+#: src/Reader/Access.php:182
+#: src/Reader/Access.php:282
+msgid "The token is ready. Copy it now — it is shown only once."
+msgstr ""
+
+#: src/Reader/Access.php:296
+msgid "The new token works. Confirm revoking the old one on the Kasa page."
+msgstr ""
+
+#: src/Reader/Access.php:326
+msgid "The new token works and the old one is revoked."
+msgstr ""
+
+#: src/Reader/Access.php:342
+#: src/Reader/Access.php:377
+msgid "Access revoked"
+msgstr ""
+
+#. translators: %s: date.
+#: src/Reader/Access.php:413
+msgid "MasterKasa: the bookkeeping token is valid until %s"
+msgstr ""
+
+#. translators: %s: date.
+#: src/Reader/Access.php:418
+msgid "The token MasterKit · Облік ФОП reads the receipts and Z-reports of this store with is valid until %s."
+msgstr ""
+
+#: src/Reader/Access.php:419
+msgid "After this date bookkeeping stops receiving new receipts."
+msgstr ""
+
+#: src/Reader/Access.php:420
+msgid "To continue: WooCommerce → MasterKasa → Settings → “Access for MasterKit bookkeeping” → “Generate again”,"
+msgstr ""
+
+#: src/Reader/Access.php:421
+msgid "and paste the new token into bookkeeping: Settings → PRRO and receipts → MasterKasa."
+msgstr ""
+
+#. translators: %s: site address.
+#: src/Reader/Access.php:423
+msgid "Store: %s"
+msgstr ""
+
+#. translators: %s: fiscal receipt number.
+#: src/Receipts/CustomerLinks.php:60
+msgid "Return receipt %s"
+msgstr ""
+
+#. translators: %s: fiscal receipt number.
+#: src/Receipts/CustomerLinks.php:60
+msgid "Fiscal receipt %s"
+msgstr ""
+
+#: src/Receipts/CustomerLinks.php:92
+#: src/Receipts/CustomerLinks.php:101
+#: src/Receipts/CustomerLinks.php:124
+msgid "Fiscal receipt"
+msgstr ""
+
+#. translators: 1: receipt kind, 2: fiscal number, 3: sum.
+#: src/Receipts/Links.php:89
+msgid "MasterKasa: %1$s %2$s for %3$s UAH issued."
+msgstr ""
+
+#: src/Receipts/Links.php:90
+msgid "fiscal receipt"
+msgstr ""
+
+#: src/Receipts/Links.php:90
+msgid "return receipt"
+msgstr ""
+
+#: src/Receipts/Links.php:95
+msgid "Test register: the receipt is not fiscal."
+msgstr ""
+
+#. translators: %s: URL of the tax service check page.
+#: src/Receipts/Links.php:100
+msgid "Check in the tax service: %s"
+msgstr ""

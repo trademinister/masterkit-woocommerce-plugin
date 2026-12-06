@@ -1,0 +1,27 @@
+{
+  "name": "masterkit/masterkasa-woocommerce",
+  "description": "MasterKasa for WooCommerce — development tools (not shipped).",
+  "type": "project",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://github.com/trademinister/masterkit-woocommerce-plugin",
+  "require-dev": {
+    "woocommerce/woocommerce-sniffs": "*",
+    "phpcompatibility/phpcompatibility-wp": "*",
+    "phpstan/phpstan": "*",
+    "szepeviktor/phpstan-wordpress": "*",
+    "php-stubs/woocommerce-stubs": "*",
+    "phpunit/phpunit": "^9.6",
+    "yoast/phpunit-polyfills": "*"
+  },
+  "config": {
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    },
+    "platform-check": false
+  },
+  "scripts": {
+    "phpcs": "phpcs",
+    "phpstan": "phpstan analyse --memory-limit=1G",
+    "test": "phpunit --testsuite unit"
+  }
+}
